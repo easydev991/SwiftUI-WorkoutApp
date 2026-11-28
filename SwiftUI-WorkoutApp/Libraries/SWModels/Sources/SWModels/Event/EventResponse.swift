@@ -136,28 +136,25 @@ public extension EventResponse {
     }
 
     var park: Park {
-        get {
-            .init(
-                id: parkId ?? 0,
-                typeId: 0,
-                sizeId: 0,
-                address: fullAddress,
-                author: author,
-                cityId: cityId,
-                commentsCount: nil,
-                createDate: nil,
-                latitude: latitude ?? "",
-                longitude: longitude ?? "",
-                name: nil,
-                photosOptional: nil,
-                preview: nil,
-                usersTrainHereCount: nil,
-                commentsOptional: nil,
-                usersTrainHere: nil,
-                trainHere: nil
-            )
-        }
-        set {}
+        .init(
+            id: parkId ?? 0,
+            typeId: 0,
+            sizeId: 0,
+            address: fullAddress,
+            author: author,
+            cityId: cityId,
+            commentsCount: nil,
+            createDate: nil,
+            latitude: latitude ?? "",
+            longitude: longitude ?? "",
+            name: nil,
+            photosOptional: nil,
+            preview: nil,
+            usersTrainHereCount: nil,
+            commentsOptional: nil,
+            usersTrainHere: nil,
+            trainHere: nil
+        )
     }
 
     var previewImageURL: URL? {

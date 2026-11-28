@@ -76,16 +76,16 @@ private extension CommentRowView {
     var menuButton: some View {
         Menu {
             if isCommentByMainUser {
-                Button(action: { action(.edit) }) {
+                Button(action: { action(.edit) }, label: {
                     Label(.edit, systemImage: Icons.Regular.pencil.rawValue)
-                }
-                Button(role: .destructive, action: { action(.delete) }) {
+                })
+                Button(role: .destructive, action: { action(.delete) }, label: {
                     Label(.delete, systemImage: Icons.Regular.trash.rawValue)
-                }
+                })
             } else {
-                Button(role: .destructive, action: { action(.report) }) {
+                Button(role: .destructive, action: { action(.report) }, label: {
                     Label(.report, systemImage: Icons.Regular.exclamation.rawValue)
-                }
+                })
             }
         } label: {
             Image(systemName: Icons.Regular.ellipsis.rawValue)

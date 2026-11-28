@@ -7,11 +7,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен декодировать Int из строки")
     func decodeIntOrStringIfPresent_fromString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "123"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         let value = try #require(result.value)
@@ -20,11 +20,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен декодировать Int из числа")
     func decodeIntOrStringIfPresent_fromInt() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": 123
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         let value = try #require(result.value)
@@ -33,11 +33,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен возвращать nil для отсутствующего ключа")
     func decodeIntOrStringIfPresent_missingKey() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "other": "value"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         #expect(result.value == nil)
@@ -45,11 +45,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен возвращать nil для невалидной строки")
     func decodeIntOrStringIfPresent_invalidString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "not_a_number"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         #expect(result.value == nil)
@@ -57,11 +57,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен возвращать nil для пустой строки")
     func decodeIntOrStringIfPresent_emptyString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": ""
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         #expect(result.value == nil)
@@ -69,11 +69,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен возвращать nil для null значения")
     func decodeIntOrStringIfPresent_nullValue() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": null
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         #expect(result.value == nil)
@@ -81,11 +81,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен корректно обрабатывать отрицательные числа")
     func decodeIntOrStringIfPresent_negativeNumber() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "-123"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         let value = try #require(result.value)
@@ -94,11 +94,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен корректно обрабатывать ноль")
     func decodeIntOrStringIfPresent_zero() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "0"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(OptionalIntContainer.self, from: json)
         let value = try #require(result.value)
@@ -109,11 +109,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен декодировать обязательное Int из строки")
     func decodeIntOrString_fromString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "123"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(RequiredIntContainer.self, from: json)
         #expect(result.value == 123)
@@ -121,11 +121,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен декодировать обязательное Int из числа")
     func decodeIntOrString_fromInt() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": 123
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(RequiredIntContainer.self, from: json)
         #expect(result.value == 123)
@@ -133,11 +133,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен выбрасывать ошибку для отсутствующего обязательного ключа")
     func decodeIntOrString_missingKey() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "other": "value"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         #expect(throws: DecodingError.self) {
             _ = try decoder.decode(RequiredIntContainer.self, from: json)
@@ -146,11 +146,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен выбрасывать ошибку для невалидной строки")
     func decodeIntOrString_invalidString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "not_a_number"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         #expect(throws: DecodingError.self) {
             _ = try decoder.decode(RequiredIntContainer.self, from: json)
@@ -159,11 +159,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен выбрасывать ошибку для null значения")
     func decodeIntOrString_nullValue() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": null
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         #expect(throws: DecodingError.self) {
             _ = try decoder.decode(RequiredIntContainer.self, from: json)
@@ -172,11 +172,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен корректно обрабатывать отрицательные числа")
     func decodeIntOrString_negativeNumber() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "-123"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(RequiredIntContainer.self, from: json)
         #expect(result.value == -123)
@@ -184,11 +184,11 @@ struct KeyedDecodingContainerExtensionTests {
 
     @Test("Должен корректно обрабатывать ноль")
     func decodeIntOrString_zero() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "value": "0"
         }
-        """.data(using: .utf8))
+        """.utf8)
         let decoder = JSONDecoder()
         let result = try decoder.decode(RequiredIntContainer.self, from: json)
         #expect(result.value == 0)

@@ -6,7 +6,7 @@ import SWNetworkClient
 import SWUtils
 
 @main
-struct SwiftUI_WorkoutAppApp: App {
+struct SwiftUIWorkoutAppApp: App {
     private let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier!,
         category: "SwiftUI_WorkoutAppApp"
@@ -179,7 +179,7 @@ struct SwiftUI_WorkoutAppApp: App {
     }
 }
 
-private extension SwiftUI_WorkoutAppApp {
+private extension SwiftUIWorkoutAppApp {
     func setupAppearance() {
         UITextField.appearance().clearButtonMode = .whileEditing
         let tabBarAppearance = UITabBarAppearance()

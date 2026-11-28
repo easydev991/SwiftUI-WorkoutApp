@@ -314,9 +314,9 @@ private extension EventDetailsScreen {
     }
 
     var deleteButton: some View {
-        Button(role: .destructive, action: { showDeleteDialog = true }) {
+        Button(role: .destructive, action: { showDeleteDialog = true }, label: {
             Label("Удалить", systemImage: Icons.Regular.trash.rawValue)
-        }
+        })
     }
 
     var editEventButton: some View {

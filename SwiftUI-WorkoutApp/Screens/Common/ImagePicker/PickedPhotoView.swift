@@ -10,12 +10,12 @@ struct PickedImageView: View {
         switch model {
         case let .image(uiImage):
             Menu {
-                Button(action: { action(.showDetailImage(uiImage)) }) {
+                Button(action: { action(.showDetailImage(uiImage)) }, label: {
                     Label("На весь экран", systemImage: Icons.Regular.eye.rawValue)
-                }
-                Button(role: .destructive, action: { action(.deleteImage) }) {
+                })
+                Button(role: .destructive, action: { action(.deleteImage) }, label: {
                     Label("Удалить", systemImage: Icons.Regular.trash.rawValue)
-                }
+                })
             } label: {
                 Image(uiImage: uiImage)
                     .resizable()
@@ -23,7 +23,7 @@ struct PickedImageView: View {
                     .frame(height: height)
             }
         case .addImageButton:
-            Button(action: { action(.addImage) }) {
+            Button(action: { action(.addImage) }, label: {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(Color.swAddPhotoButton)
                     .overlay {
@@ -32,7 +32,7 @@ struct PickedImageView: View {
                     }
                     .scaledToFill()
                     .frame(height: height)
-            }
+            })
         }
     }
 }

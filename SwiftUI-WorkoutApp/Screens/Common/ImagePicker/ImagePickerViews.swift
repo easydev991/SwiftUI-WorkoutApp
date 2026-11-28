@@ -14,9 +14,11 @@ extension ImagePickerViews {
     @ViewBuilder @MainActor
     static func makeSubtitleView(selectionLimit: Int, isEmpty: Bool) -> some View {
         let subtitle = if selectionLimit > 0 {
-            isEmpty
-                ? String(format: NSLocalizedString("Добавьте фото, максимум %lld", comment: ""), selectionLimit)
-                : String(format: NSLocalizedString("Можно добавить ещё %lld", comment: ""), selectionLimit)
+            if isEmpty {
+                String(format: NSLocalizedString("Добавьте фото, максимум %lld", comment: ""), selectionLimit)
+            } else {
+                String(format: NSLocalizedString("Можно добавить ещё %lld", comment: ""), selectionLimit)
+            }
         } else {
             NSLocalizedString("Добавлено максимальное количество фотографий", comment: "")
         }

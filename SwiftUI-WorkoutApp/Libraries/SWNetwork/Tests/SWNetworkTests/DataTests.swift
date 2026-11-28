@@ -33,9 +33,9 @@ struct DataTests {
     }
 
     @Test
-    func minimalValidJSON_keepsContentIntegrity() throws {
+    func minimalValidJSON_keepsContentIntegrity() {
         let originalJson = "{\"key\":\"value\"}"
-        let data = try #require(originalJson.data(using: .utf8))
+        let data = Data(originalJson.utf8)
         let prettyJson = data.prettyJson
         #expect(prettyJson.contains("\"key\" : \"value\""))
         #expect(prettyJson.contains("{"))
@@ -43,10 +43,10 @@ struct DataTests {
     }
 
     @Test
-    func appendString() throws {
+    func appendString() {
         var data = Data()
         data.append("Hello, World!")
-        let expectedData = try #require("Hello, World!".data(using: .utf8))
+        let expectedData = Data("Hello, World!".utf8)
         #expect(data == expectedData)
     }
 
@@ -58,21 +58,21 @@ struct DataTests {
     }
 
     @Test
-    func appendMultipleStrings() throws {
+    func appendMultipleStrings() {
         var data = Data()
         let stringsToAppend = ["Hello", ", ", "World", "!"]
         for string in stringsToAppend {
             data.append(string)
         }
-        let expectedData = try #require("Hello, World!".data(using: .utf8))
+        let expectedData = Data("Hello, World!".utf8)
         #expect(data == expectedData)
     }
 
     @Test
-    func appendStringToExistingData() throws {
+    func appendStringToExistingData() {
         var data = Data("Hello".utf8)
         data.append(" World!")
-        let expectedData = try #require("Hello World!".data(using: .utf8))
+        let expectedData = Data("Hello World!".utf8)
         #expect(data == expectedData)
     }
 }

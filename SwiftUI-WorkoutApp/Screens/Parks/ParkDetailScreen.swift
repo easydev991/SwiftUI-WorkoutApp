@@ -311,9 +311,9 @@ private extension ParkDetailScreen {
     }
 
     var feedbackButton: some View {
-        Button(action: { dialogs.showFeedback.toggle() }) {
+        Button(action: { dialogs.showFeedback.toggle() }, label: {
             Icons.Regular.exclamationArrowCircle.view
-        }
+        })
         .accessibilityLabel(Text("Сообщить об ошибке"))
         .confirmationDialog(
             .init(Strings.Alert.parkFeedback),
@@ -343,9 +343,9 @@ private extension ParkDetailScreen {
     }
 
     var deleteButton: some View {
-        Button(role: .destructive, action: { dialogs.showDelete = true }) {
+        Button(role: .destructive, action: { dialogs.showDelete = true }, label: {
             Label("Удалить", systemImage: Icons.Regular.trash.rawValue)
-        }
+        })
     }
 
     var editParkButton: some View {
