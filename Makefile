@@ -174,37 +174,10 @@ setup_periphery:
 		printf "$(GREEN)Periphery уже установлен$(RESET)\\n"; \
 	fi
 
-## setup_hook: Установить git-хуки (pre-commit для синхронизации версий README и pre-push для проверки SwiftFormat)
+## setup_hook: Подключить git-хуки из версионированной папки .githooks (git core.hooksPath)
 setup_hook:
-	@mkdir -p .git/hooks
-	@printf "$(YELLOW)Синхронизация скрипта pre-commit-readme-versions...$(RESET)\n"; \
-	if cp .githooks/pre-commit-readme-versions .git/hooks/pre-commit-readme-versions && chmod +x .git/hooks/pre-commit-readme-versions; then \
-		printf "$(GREEN)Скрипт pre-commit-readme-versions синхронизирован$(RESET)\n"; \
-	else \
-		printf "$(RED)Не удалось синхронизировать pre-commit-readme-versions$(RESET)\n"; \
-		exit 1; \
-	fi
-	@printf "$(YELLOW)Синхронизация скрипта pre-push...$(RESET)\n"; \
-	if cp .githooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push; then \
-		printf "$(GREEN)Скрипт pre-push синхронизирован$(RESET)\n"; \
-	else \
-		printf "$(RED)Не удалось синхронизировать pre-push$(RESET)\n"; \
-		exit 1; \
-	fi
-	@printf "$(YELLOW)Синхронизация pre-commit git-хука...$(RESET)\n"; \
-	if cp .githooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; then \
-		printf "$(GREEN)pre-commit git-хук синхронизирован$(RESET)\n"; \
-	else \
-		printf "$(RED)Не удалось синхронизировать pre-commit git-хук$(RESET)\n"; \
-		exit 1; \
-	fi
-	@printf "$(YELLOW)Синхронизация pre-push git-хука...$(RESET)\n"; \
-	if cp .githooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push; then \
-		printf "$(GREEN)pre-push git-хук синхронизирован$(RESET)\n"; \
-	else \
-		printf "$(RED)Не удалось синхронизировать pre-push git-хук$(RESET)\n"; \
-		exit 1; \
-	fi
+	@git config core.hooksPath .githooks
+	@printf "$(GREEN)git hooksPath -> .githooks: pre-commit, pre-push и pre-commit-readme-versions берутся прямо из репо, копии в .git/hooks не нужны$(RESET)\n"
 
 ## setup_snapshot: Проверить инициализацию fastlane/fastlane snapshot, при необходимости предложить варианты установки
 setup_snapshot:

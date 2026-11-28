@@ -17,6 +17,12 @@
 
 Прежде чем что-то делать, ознакомься с [правилами](.github/CONTRIBUTING.md), пожалуйста.
 
+## Git hooks
+
+- `make setup_hook` подключает git-хуки из версионированной папки `.githooks` (git `core.hooksPath`): `pre-commit`, `pre-push`, `pre-commit-readme-versions`.
+- `pre-commit` обновляет бейджи версий в этом README и прогоняет swiftlint по застейдженным `*.swift` (детали — в [AGENTS.md](AGENTS.md)); `pre-push` проверяет форматирование swiftformat и тесты скриптов.
+- Для ручного обновления бейджей: `make update_readme_versions`.
+
 ## Скриншоты  
 
 1. Генерируем скриншоты при помощи `Fastlane` ([документация](https://docs.fastlane.tools/getting-started/ios/setup/))
