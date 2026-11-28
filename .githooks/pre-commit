@@ -3,3 +3,20 @@
 if [ -x ".git/hooks/pre-commit-readme-versions" ]; then
   .git/hooks/pre-commit-readme-versions || exit 1
 fi
+
+# Гейт swiftlint по застейдженным *.swift: нарушения в нетронутых файлах не
+# блокируют коммит, новый код остаётся чистым. --force-exclude применяет
+# excluded из .swiftlint.yml к явно переданным файлам; --strict делает
+# warnings фатальными. Нарушения правит агент в момент коммита.
+staged_swift=$(git diff --cached --name-only --diff-filter=ACMR -- '*.swift')
+if [ -n "$staged_swift" ]; then
+  if ! command -v swiftlint >/dev/null 2>&1; then
+    echo "Предупреждение: swiftlint не найден, проверка пропущена (brew install swiftlint)." >&2
+  else
+    if ! git diff --cached --name-only --diff-filter=ACMR -z -- '*.swift' | xargs -0 swiftlint lint --strict --force-exclude --quiet; then
+      echo "Ошибка: swiftlint нашёл нарушения в застейдженных файлах." >&2
+      echo "Исправь их (swiftlint --fix <файлы> или вручную) и закоммить снова." >&2
+      exit 1
+    fi
+  fi
+fi

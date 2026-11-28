@@ -8,8 +8,6 @@ SwiftUI WorkoutApp — iOS street workout app, Swift 6.3, iOS 16+, MVVM architec
 
 For app build and tests, use `xcodebuild-mcp` first. Use `make` commands below only as fallback if MCP is unavailable and cannot be fixed.
 
-For app build and tests, use `xcodebuild-mcp` first. Use `make` commands below only as fallback if MCP is unavailable and cannot be fixed.
-
 ### Format
 
 ```sh
@@ -17,6 +15,8 @@ make format
 ```
 
 A pre-push git hook (`.githooks/pre-push`) enforces `swiftformat --lint .` — unformatted code will be rejected on push.
+
+A pre-commit git hook (`.githooks/pre-commit`) lints staged `*.swift` with swiftlint (`--strict`) — violations fail the commit. Fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 
 ### Build
 

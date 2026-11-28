@@ -1,0 +1,48 @@
+# Канонический конфиг SwiftLint для pet-репозиториев SwiftUI-*.
+# Источник истины — только этот файл: в репозитории конфиг копируется
+# командой sync-swiftlint-for-petprojects и коммитится там штатно.
+# Правка конфига = правка здесь + запуск sync-команды + коммит в репо.
+#
+# Принцип связки: за форматирование отвечает swiftformat (.swiftformat в каждом
+# репо), за swiftlint — идиоматика и потенциальные баги. Поэтому всё, что
+# дублирует swiftformat (пробелы, переносы, длина строк/файлов) или даёт шум
+# на легаси-код, отключено.
+disabled_rules:
+  - attributes
+  - closure_end_indentation
+  - closure_spacing
+  - colon
+  - comma
+  - conditional_returns_on_newline
+  - control_statement
+  - cyclomatic_complexity
+  - empty_count
+  - file_length
+  - function_body_length
+  - identifier_name
+  - implicit_return
+  - leading_whitespace
+  - let_var_whitespace
+  - line_length
+  - opening_brace
+  - statement_position
+  - switch_case_on_newline
+  - todo
+  - trailing_comma
+  - trailing_newline
+  - trailing_whitespace
+  - type_body_length
+  - unneeded_parentheses_in_closure_argument
+  - unused_closure_parameter
+  - vertical_parameter_alignment_on_call
+  - vertical_whitespace
+  - vertical_whitespace_closing_braces
+nesting:
+  type_level: 3
+type_name:
+  max_length: 42
+large_tuple:
+  warning: 3
+excluded:
+  - "**/.build"
+  - "**/SnapshotHelper.swift"
