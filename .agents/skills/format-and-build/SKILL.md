@@ -3,5 +3,5 @@ name: format-and-build
 description: Выполни форматирование кода при помощи команды make format, а потом выполни сборку и поправь ошибки, которые возникнут
 ---
 1. Запусти `make format`
-2. Выполни сборку: xcode MCP `BuildProject` или `make build` (фоллбек)
+2. Выполни сборку: xcode MCP `BuildProject`
 3. Исправь ошибки, которые возникнут при сборке

@@ -2,35 +2,34 @@
 
 Текущие правила (точечно → полный прогон один раз) — см. `.agents/rules/test-execution.md`. Здесь — справочник команд.
 
-Приоритет запуска тестов — через Xcode MCP (`GetTestList` → `RunSomeTests`/`RunAllTests`); `make test` и прямой `xcodebuild` — фоллбеки, если MCP недоступен.
+Тесты — только через xcode MCP (`GetTestList` → `RunSomeTests`/`RunAllTests`); shell-`xcodebuild` и make-цели для тестов приложения запрещены.
 
 ## Точечный прогон (основной путь во время итераций)
 
-- xcode MCP: `GetTestList` → `RunSomeTests` (1–2 идентификатора)
-- Фоллбек:
+`GetTestList` (список тестов активного плана) → `RunSomeTests` по 1–2 идентификаторам:
 
-```sh
-xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp \
-  -sdk iphonesimulator -destination '<IOS_SIM_DEST из Makefile>' \
-  test -testPlan SwiftUI-WorkoutApp -only-testing:WorkoutAppTests/DefaultsServiceTests
+```json
+{ "workspaceIdentifier": "workspace-…",
+  "tests": [
+    { "targetName": "WorkoutAppTests",
+      "testIdentifier": "DefaultsServiceTests/triggerLogoutManuallyTrueCallsAuthHelper()" }
+] }
 ```
 
-## Полный прогон (фоллбек, один раз в конце)
+## Полный прогон (один раз в конце)
 
-```sh
-make test
-```
+`RunAllTests` с тем же `workspaceIdentifier`.
 
 Тест-план `SwiftUI-WorkoutApp`: WorkoutAppTests, SWNetworkTests, SWModelsTest, CachedAsyncImageTests, SWUtilsTests, SWKeychainTests, ClusteringMapViewTests.
 
 ## Локальные пакеты (без симулятора, быстро)
 
 ```sh
-swift test --package-path SwiftUI-WorkoutApp/Libraries/SWModels
-swift test --package-path SwiftUI-WorkoutApp/Libraries/SWUtils
 swift test --package-path SwiftUI-WorkoutApp/Libraries/SWKeychain
 swift test --package-path SwiftUI-WorkoutApp/Libraries/SWNetwork
 ```
+
+SWModels и SWUtils импортируют UIKit и на macOS не собираются — их тесты через тест-план xcode MCP (см. выше).
 
 ## После изменений кода
 

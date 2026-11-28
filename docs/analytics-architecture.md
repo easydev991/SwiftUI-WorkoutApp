@@ -64,7 +64,7 @@
 
 - Базовая регрессия:
   - `make format`
-  - `make test`
+  - полный прогон тестов через xcode MCP (`RunAllTests`)
 - Crashlytics run script должен выполняться только в `Release` (есть guard по `$CONFIGURATION` в build phase).
 - Для финальной ручной валидации перед релизом используются Debug/Release проверки и выборочный просмотр событий в Firebase console.
 

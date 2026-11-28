@@ -6,7 +6,9 @@ SwiftUI WorkoutApp — iOS street workout app, Swift 6.3, iOS 16+, MVVM architec
 
 ## Build / Format / Test Commands
 
-For app build and tests, use `xcodebuild-mcp` first. Use `make` commands below only as fallback if MCP is unavailable and cannot be fixed.
+Builds and tests — via **xcode MCP** (`BuildProject`, `RunSomeTests`/`RunAllTests`) with explicit `workspaceIdentifier` from `XcodeListWorkspaces`. An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run builds or app tests with shell `xcodebuild` (`make testflight`/fastlane is the only exception).
+
+- Run/report details and local package tests: `.agents/rules/test-execution.md` + `.agents/rules/running-tests.md` — load them, do not restate here.
 
 ### Format
 
@@ -18,37 +20,12 @@ A pre-push git hook (`.githooks/pre-push`) enforces `swiftformat --lint .` — u
 
 A pre-commit git hook (`.githooks/pre-commit`) lints staged `*.swift` with swiftlint (`--strict`) — violations fail the commit. Fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 
-### Build
-
-```sh
-make build
-```
-
-### Run all tests
-
-```sh
-make test
-```
-
-### Run a single test target/class/function
-
-```sh
-xcodebuild ... test -only-testing:WorkoutAppTests/DefaultsServiceTests/triggerLogoutManuallyTrueCallsAuthHelper
-```
-
-### Swift Package tests
-
-```sh
-swift test --package-path SwiftUI-WorkoutApp/Libraries/<Package>   # SWModels, SWUtils, SWKeychain, SWNetwork
-```
-
 ## Agent Workflow Checklist
 
 1. Study `docs/feature-map.md` for the affected area before changing functionality; update it when behavior changes.
 2. Keep the changeset minimal — no speculative refactors.
 3. Run `make format` after every code change.
-4. Iterate with targeted tests only (`.agents/rules/test-execution.md`); run the full test plan once at the end of a wide change.
-5. Changed a local package? Run its `swift test --package-path`.
+4. Tests via xcode MCP — details in `.agents/rules/test-execution.md` and the `testing` skill.
 
 ## Project Structure
 
@@ -106,26 +83,20 @@ ViewModels live as extensions in the same file or a `+ViewModel.swift` file next
 - **One file = one component/type**
 - **View properties without params**: `var someView: some View`
 - **View factory methods with params**: `func makeSomeView(for:) -> some View`
-- **Test descriptions**: Use `@Test("description in Russian")`
 
 ### Error Handling & Logging
 
-- **NEVER** force unwrap (`!`) — use `guard let`, `if let`, `??`, optional chaining
-- In tests: `try #require(optionalValue)`
+- Force unwrap (`!`) запрещён — см. `.agents/rules/safe-optional-unwrapping.md`
 - Use `OSLog` (`Logger`), NOT `print()` or TODO comments
 - Logger: `Logger(subsystem: Bundle.main.bundleIdentifier!, category: "ClassName")`
 
 ### Testing
 
-- Соблюдай правила из `.agents/skills/unit-testing-ios-app/SKILL.md` (Swift Testing, `#expect`/`#require`, русские описания, моки). Ниже — ключевые моменты.
-- Swift Testing framework (`import Testing`, `@Test`, `#expect`, `#require`) — NOT XCTest
-- Test structs (not classes): `struct SomeTests { ... }`
-- Mocks go in `WorkoutAppTests/Mocks/` or alongside test files
-- TDD: write failing test → implement minimum code → `make format && make test` → refactor
+All test conventions, frameworks, run workflow and gotchas live in the `testing` skill (`.agents/skills/testing/SKILL.md`) and in `.agents/rules/test-execution.md` + `safe-optional-unwrapping.md` — load them, do not restate them here.
 
 ## Quirks
 
-- Do not pin tool versions or device names anywhere (they change with Xcode releases): versions live in `README.md` badges (auto-updated by `make update_readme_versions`), simulator destination — in the Makefile variable `IOS_SIM_DEST`.
+- Do not pin tool versions or device names anywhere (they change with Xcode releases): versions live in `README.md` badges (auto-updated by `make update_readme_versions`); simulator destination is chosen by xcode MCP.
 
 ## Prohibited Actions
 

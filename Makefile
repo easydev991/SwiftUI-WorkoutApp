@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_markdownlint update_readme_versions test_readme_versions test_scripts update_oldparks test_update_oldparks format format_swift format_markdown screenshots upload_screenshots testflight fastlane increment_build build test scan_unused_code
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_markdownlint update_readme_versions test_readme_versions test_scripts update_oldparks test_update_oldparks format format_swift format_markdown screenshots upload_screenshots testflight fastlane increment_build scan_unused_code
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -12,9 +12,6 @@ RUBY_VERSION=3.3.6
 
 # Версия Swift в проекте
 SWIFT_VERSION=6.3.0
-
-# Destination для iOS-симулятора (сборка и тесты) — единственное место, где задано имя девайса
-IOS_SIM_DEST ?= platform=iOS Simulator,name=iPhone 17
 
 # Глобальные настройки шелла
 SHELL := /bin/bash
@@ -378,15 +375,7 @@ upload_screenshots:
 	@printf "$(YELLOW)Загрузка скриншотов в App Store Connect...$(RESET)\n"
 	@export LANG=en_US.UTF-8 && $(BUNDLE_EXEC) fastlane upload_screenshots
 
-## build: Сборка проекта в терминале
-build:
-	xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp -sdk iphonesimulator -destination '$(IOS_SIM_DEST)' build
-
-## test: Запускает unit-тесты в терминале
-test:
-	xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp -sdk iphonesimulator -destination '$(IOS_SIM_DEST)' test -testPlan SwiftUI-WorkoutApp
-
-## scan_unused_code: Запустить поиск неиспользуемого кода через Periphery (предварительно собери проект: make build или xcodebuild-mcp build_sim)
+## scan_unused_code: Запустить поиск неиспользуемого кода через Periphery (предварительно собери проект через xcode MCP BuildProject)
 scan_unused_code:
 	@PERIPHERY=$$(command -v periphery 2>/dev/null || echo "$$HOME/.mint/bin/periphery"); \
 	if [ ! -x "$$PERIPHERY" ]; then \
@@ -396,13 +385,13 @@ scan_unused_code:
 	printf "$(YELLOW)Поиск неиспользуемого кода через Periphery...$(RESET)\n"; \
 	BUILD_DIR=$$(xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp -showBuildSettings 2>/dev/null | grep -m1 "^    BUILD_DIR = " | sed 's/^    BUILD_DIR = //'); \
 	if [ -z "$$BUILD_DIR" ]; then \
-		printf "$(RED)Не удалось определить BUILD_DIR. Собери проект: make build$(RESET)\n"; \
+		printf "$(RED)Не удалось определить BUILD_DIR. Собери проект через xcode MCP BuildProject$(RESET)\n"; \
 		exit 1; \
 	fi; \
 	INDEX_STORE="$$(dirname "$$(dirname "$$BUILD_DIR")")/Index.noindex/DataStore"; \
 	if [ ! -d "$$INDEX_STORE" ]; then \
 		printf "$(YELLOW)IndexStore не найден: $$INDEX_STORE$(RESET)\n"; \
-		printf "$(YELLOW)Собери проект: make build$(RESET)\n"; \
+		printf "$(YELLOW)Собери проект через xcode MCP BuildProject$(RESET)\n"; \
 		exit 1; \
 	fi; \
 	"$$PERIPHERY" scan --config .periphery.yml --skip-build --index-store-path "$$INDEX_STORE"
