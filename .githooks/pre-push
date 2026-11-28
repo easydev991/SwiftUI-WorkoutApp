@@ -11,3 +11,9 @@ if command -v swiftformat >/dev/null 2>&1; then
 else
   echo "Предупреждение: swiftformat не найден. Установите его с помощью 'brew install swiftformat'."
 fi
+
+# Тесты python-скриптов хуков (быстрые, <1 c)
+if ! make test_scripts; then
+  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей."
+  exit 1
+fi

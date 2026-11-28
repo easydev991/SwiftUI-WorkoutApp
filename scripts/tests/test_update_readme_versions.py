@@ -1,10 +1,12 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.update_readme_versions import (
     BEGIN_MARKER,
     END_MARKER,
     build_badges,
-    parse_ios_deployment_target,
+    get_ios_version,
     parse_ios_deployment_target_from_pbxproj,
     parse_xcode_version,
     replace_versions_block,
@@ -16,17 +18,42 @@ class UpdateReadmeVersionsTests(unittest.TestCase):
         output = "Xcode 26.4\nBuild version 17E192\n"
         self.assertEqual(parse_xcode_version(output), "26.4")
 
-    def test_parse_ios_deployment_target(self) -> None:
-        build_settings = "IPHONEOS_DEPLOYMENT_TARGET = 16.0\nSWIFT_VERSION = 6.0\n"
-        self.assertEqual(parse_ios_deployment_target(build_settings), "16.0")
-
-    def test_parse_ios_deployment_target_from_pbxproj_uses_highest(self) -> None:
+    def test_parse_ios_deployment_target_from_pbxproj_uses_highest_of_targets(self) -> None:
         project = """
-        IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-        IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-        IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+        buildSettings = {
+            IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+        };
+        buildSettings = {
+            PRODUCT_BUNDLE_IDENTIFIER = com.example.app;
+            IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+        };
+        buildSettings = {
+            PRODUCT_BUNDLE_IDENTIFIER = com.example.tests;
+            IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+        };
         """
         self.assertEqual(parse_ios_deployment_target_from_pbxproj(project), "16.0")
+
+    def test_get_ios_version_reads_pbxproj(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project_dir = root / "App"
+            project_dir.mkdir()
+            (project_dir / "project.pbxproj").write_text(
+                "buildSettings = {\n"
+                "    PRODUCT_BUNDLE_IDENTIFIER = com.example.app;\n"
+                "    IPHONEOS_DEPLOYMENT_TARGET = 16.0;\n"
+                "};"
+            )
+
+            result = get_ios_version(root, project="App")
+
+            self.assertEqual(result, "16.0")
+
+    def test_get_ios_version_raises_when_pbxproj_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                get_ios_version(Path(tmp), project="Missing")
 
     def test_replace_versions_block(self) -> None:
         content = f"# Title\n\n{BEGIN_MARKER}\nold\n{END_MARKER}\nbody\n"

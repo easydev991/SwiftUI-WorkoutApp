@@ -16,3 +16,5 @@ buildServer.json
 fastlane/builds/
 SwiftUI-WorkoutApp/GoogleService-Info.plist
 .xcodebuildmcp/config.yaml
+
+__pycache__/

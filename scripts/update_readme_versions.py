@@ -27,15 +27,16 @@ def parse_xcode_version(text: str) -> str:
     return match.group(1)
 
 
-def parse_ios_deployment_target(text: str) -> str:
-    match = re.search(r"IPHONEOS_DEPLOYMENT_TARGET\s*=\s*([0-9]+(?:\.[0-9]+)?)", text)
-    if match is None:
-        raise ValueError("Не удалось определить IPHONEOS_DEPLOYMENT_TARGET из build settings")
-    return match.group(1)
-
-
 def parse_ios_deployment_target_from_pbxproj(text: str) -> str:
-    matches = re.findall(r"IPHONEOS_DEPLOYMENT_TARGET = ([0-9]+(?:\.[0-9]+)?);", text)
+    matches = []
+    # Конфиги project-level без PRODUCT_BUNDLE_IDENTIFIER игнорируем:
+    # их значение может не совпадать с таргетами
+    for block in re.findall(r"buildSettings = \{(.*?)\}", text, re.DOTALL):
+        if "PRODUCT_BUNDLE_IDENTIFIER" not in block:
+            continue
+        match = re.search(r"IPHONEOS_DEPLOYMENT_TARGET = ([0-9]+(?:\.[0-9]+)?);", block)
+        if match:
+            matches.append(match.group(1))
     if not matches:
         raise ValueError("Не удалось определить IPHONEOS_DEPLOYMENT_TARGET из project.pbxproj")
 
@@ -77,28 +78,17 @@ def replace_versions_block(readme_content: str, badges_block: str) -> str:
     return f"{head}\n{badges_block}\n{tail}"
 
 
-def get_ios_version(root_dir: Path, project: str, scheme: str) -> str:
-    try:
-        build_settings = run_command(
-            [
-                "xcodebuild",
-                "-project",
-                project,
-                "-scheme",
-                scheme,
-                "-showBuildSettings",
-            ]
-        )
-        return parse_ios_deployment_target(build_settings)
-    except Exception:
-        pbxproj_path = root_dir / f"{project}/project.pbxproj"
-        return parse_ios_deployment_target_from_pbxproj(pbxproj_path.read_text(encoding="utf-8"))
+def get_ios_version(root_dir: Path, project: str) -> str:
+    # Читаем из project.pbxproj: xcodebuild -showBuildSettings занимает ~4 сек,
+    # что на каждом pre-commit коммите заметно тормозит
+    pbxproj_path = root_dir / f"{project}/project.pbxproj"
+    return parse_ios_deployment_target_from_pbxproj(pbxproj_path.read_text(encoding="utf-8"))
 
 
-def update_readme_versions(root_dir: Path, readme_path: Path, project: str, scheme: str) -> bool:
+def update_readme_versions(root_dir: Path, readme_path: Path, project: str) -> bool:
     swift_version = read_swift_version(root_dir / ".swift-version")
     xcode_version = parse_xcode_version(run_command(["xcodebuild", "-version"]))
-    ios_version = get_ios_version(root_dir, project=project, scheme=scheme)
+    ios_version = get_ios_version(root_dir, project=project)
 
     badges_block = build_badges(
         xcode_version=xcode_version,
@@ -121,7 +111,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--root", default=".", help="Путь к корню проекта")
     parser.add_argument("--readme", default="README.md", help="Путь к README относительно корня")
     parser.add_argument("--project", default="SwiftUI-WorkoutApp.xcodeproj", help="Файл Xcode-проекта")
-    parser.add_argument("--scheme", default="SwiftUI-WorkoutApp", help="Название схемы Xcode")
     return parser.parse_args()
 
 
@@ -135,7 +124,6 @@ def main() -> int:
             root_dir=root_dir,
             readme_path=readme_path,
             project=args.project,
-            scheme=args.scheme,
         )
     except Exception as error:
         print(f"Не удалось обновить версии в README: {error}", file=sys.stderr)
