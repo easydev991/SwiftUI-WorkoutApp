@@ -22,6 +22,9 @@
 --wrapcollections before-first
 --wrapternary before-operators
 
+--test-case-name-format preserve
+--suite-name-format preserve
+
 --enable anyObjectProtocol, \
 assertionFailures, \
 blankLinesAroundMark, \
@@ -84,6 +87,10 @@ sortDeclarations, \
 wrapMultilineStatementBraces, \
 swiftTestingTestCaseNames
 
-# Exclude
+# Exclude: **/ матчит вложенные пути (build-кэши, DerivedData, SnapshotHelper в UITests)
 --exclude \
-WorkoutAppUITests/SnapshotHelper.swift, \
+**/build, \
+**/DerivedData, \
+*.xcworkspace, \
+*.xcodeproj, \
+**/SnapshotHelper.swift
