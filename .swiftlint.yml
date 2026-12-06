@@ -1,7 +1,10 @@
 # Канонический конфиг SwiftLint для pet-репозиториев SwiftUI-*.
-# Источник истины — только этот файл: в репозитории конфиг копируется
-# командой sync-swiftlint-for-petprojects и коммитится там штатно.
-# Правка конфига = правка здесь + запуск sync-команды + коммит в репо.
+# Источник истины — my-tools: этот файл плюс override-ы локальных дополнений
+# configs/swiftlint-overrides/<Repo>.yml.
+# .swiftlint.yml в репозитории — сгенерированная копия (sync-swiftlint-for-petprojects):
+# руками не править, правка затёрта следующим sync; копия коммитится там штатно.
+# Правка конфига = правка канона или override в my-tools + запуск sync-команды
+# + коммит сгенерированной копии в репо.
 #
 # Принцип связки: за форматирование отвечает swiftformat (.swiftformat в каждом
 # репо), за swiftlint — идиоматика и потенциальные баги. Поэтому всё, что
@@ -27,7 +30,6 @@ disabled_rules:
   - opening_brace
   - statement_position
   - switch_case_on_newline
-  - todo
   - trailing_comma
   - trailing_newline
   - trailing_whitespace
@@ -45,4 +47,5 @@ large_tuple:
   warning: 3
 excluded:
   - "**/.build"
+  - "**/build"
   - "**/SnapshotHelper.swift"
