@@ -18,7 +18,7 @@ struct SWClientMapErrorsTests {
         MapErrorsCase(apiError: .notConnectedToInternet, expectedClientError: .noConnection, expectedLogoutCallCount: 0),
         MapErrorsCase(apiError: .unknown, expectedClientError: nil, expectedLogoutCallCount: 0)
     ])
-    func mapErrors(testCase: MapErrorsCase) async throws {
+    func mapErrors(testCase: MapErrorsCase) async {
         let authHelper = MockAuthHelperForDefaultsService()
         let mockService = MockSWNetworkService()
         mockService.errorToThrow = testCase.apiError
@@ -38,7 +38,7 @@ struct SWClientMapErrorsTests {
     }
 
     @Test("Должен считать каждый вызов triggerLogout независимо при повторных 401")
-    func repeatedInvalidCredentialsCountsEachLogout() async throws {
+    func repeatedInvalidCredentialsCountsEachLogout() async {
         let authHelper = MockAuthHelperForDefaultsService()
         let mockService = MockSWNetworkService()
         mockService.errorToThrow = APIError.invalidCredentials

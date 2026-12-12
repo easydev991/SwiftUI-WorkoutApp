@@ -84,8 +84,7 @@ private extension WorkoutAppUITests {
         let alert = springBoard.alerts.firstMatch
         let button = alert.buttons.element(
             matching: NSPredicate(
-                format:
-                "label IN {'Allow While Using App', 'При использовании приложения'}"
+                format: "label IN {'Allow While Using App', 'При использовании приложения'}"
             )
         )
         waitAndTap(timeout: 5, element: button)
@@ -95,8 +94,7 @@ private extension WorkoutAppUITests {
         let alert = springBoard.alerts.firstMatch
         let button = alert.buttons.element(
             matching: NSPredicate(
-                format:
-                "label IN {'Allow', 'Разрешить'}"
+                format: "label IN {'Allow', 'Разрешить'}"
             )
         )
         waitAndTap(timeout: 5, element: button)

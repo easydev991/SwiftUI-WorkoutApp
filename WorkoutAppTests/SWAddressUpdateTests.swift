@@ -43,7 +43,7 @@ struct SWAddressUpdateTests {
     }
 
     @Test("Должен пробрасывать ошибку при ошибке загрузки")
-    func shouldThrowErrorOnLoadError() async throws {
+    func shouldThrowErrorOnLoadError() async {
         let oldDate = oldUpdateDate
         mockClient.shouldThrowError = true
         let address = SWAddress(storage: mockStorage)

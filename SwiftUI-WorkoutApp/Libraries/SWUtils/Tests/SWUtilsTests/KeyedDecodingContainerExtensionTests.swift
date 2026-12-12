@@ -132,7 +132,7 @@ struct KeyedDecodingContainerExtensionTests {
     }
 
     @Test("Должен выбрасывать ошибку для отсутствующего обязательного ключа")
-    func decodeIntOrString_missingKey() throws {
+    func decodeIntOrString_missingKey() {
         let json = Data("""
         {
             "other": "value"
@@ -145,7 +145,7 @@ struct KeyedDecodingContainerExtensionTests {
     }
 
     @Test("Должен выбрасывать ошибку для невалидной строки")
-    func decodeIntOrString_invalidString() throws {
+    func decodeIntOrString_invalidString() {
         let json = Data("""
         {
             "value": "not_a_number"
@@ -158,7 +158,7 @@ struct KeyedDecodingContainerExtensionTests {
     }
 
     @Test("Должен выбрасывать ошибку для null значения")
-    func decodeIntOrString_nullValue() throws {
+    func decodeIntOrString_nullValue() {
         let json = Data("""
         {
             "value": null
