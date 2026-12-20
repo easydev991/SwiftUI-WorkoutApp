@@ -7,8 +7,8 @@ RED=\033[1;31m
 BOLD=\033[1m
 RESET=\033[0m
 
-# Версия Ruby в проекте
-RUBY_VERSION=3.3.6
+# Версия Ruby в проекте (читается из .ruby-version)
+RUBY_VERSION := $(shell cat .ruby-version)
 
 # Версия Swift в проекте
 SWIFT_VERSION=6.3.0
