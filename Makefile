@@ -23,7 +23,13 @@ help:
 	@echo "Доступные команды Makefile:"
 	@echo ""
 	@sed -n 's/^##//p' ${MAKEFILE_LIST} | \
-	awk -F ':' '{printf "  $(BOLD)%s$(RESET):%s\n", $$1, $$2}' BOLD="$(BOLD)" RESET="$(RESET)" | column -t -s ':'
+	awk -F ':' -v bold="$(BOLD)" -v reset="$(RESET)" '{ lines[NR] = $$0; if ($$0 ~ /^ [A-Za-z_]/ && length($$1) - 1 > w) w = length($$1) - 1 } \
+	END { for (i = 1; i <= NR; i++) { line = lines[i]; \
+	if (line !~ /^ [A-Za-z_]/) { printf "  %s  %s\n", sprintf("%-" w "s", ""), line; continue } \
+	nf = split(line, f, ":"); name = f[1]; sub(/^ /, "", name); \
+	if (nf == 1) { printf "  %s%s%s\n", bold, name, reset; continue } \
+	desc = f[2]; for (j = 3; j <= nf; j++) desc = desc ":" f[j]; \
+	printf "  %s%s%s  %s\n", bold, sprintf("%-" w "s", name), reset, desc } }'
 	@echo ""
 	@printf "Рекомендуется сначала выполнить команду '$(BOLD)make setup$(RESET)'"
 	@echo ""
