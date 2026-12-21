@@ -29,26 +29,22 @@ public protocol ProfileClient: Sendable {
     /// - Список чатов не обновляет (для этого `DialogsViewModel`)
     /// - Parameter userId: Идентификатор основного пользователя
     /// - Returns: Список друзей, заявок в друзья и черный список
-    func getSocialUpdates(userId: Int) async throws -> (
-        user: UserResponse,
-        friends: [UserResponse],
-        friendRequests: [UserResponse],
-        blacklist: [UserResponse]
-    )
+    func getSocialUpdates(userId: Int) async throws -> SocialUpdates
 }
 
 extension SWClient: ProfileClient {
-    public func getSocialUpdates(userId: Int) async throws -> (
-        user: UserResponse,
-        friends: [UserResponse],
-        friendRequests: [UserResponse],
-        blacklist: [UserResponse]
-    ) {
+    public func getSocialUpdates(userId: Int) async throws -> SocialUpdates {
         async let user = getUserById(userId)
         async let friendsForUser = getFriendsForUser(id: userId)
         async let friendRequests = getFriendRequests()
+        // swiftlint:disable:next inclusive_language
         async let blacklist = getBlacklist()
-        return try await (user, friendsForUser, friendRequests, blacklist)
+        return try await SocialUpdates(
+            user: user,
+            friends: friendsForUser,
+            friendRequests: friendRequests,
+            blacklist: blacklist
+        )
     }
 
     public func getUserById(_ userId: Int) async throws -> UserResponse {

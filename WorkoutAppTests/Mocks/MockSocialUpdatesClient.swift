@@ -24,18 +24,13 @@ final class MockSocialUpdatesClient: ProfileClient {
         throw MockSocialUpdatesClient.MockError.demoError
     }
 
-    func getSocialUpdates(userId _: Int) async throws -> (
-        user: UserResponse,
-        friends: [UserResponse],
-        friendRequests: [UserResponse],
-        blacklist: [UserResponse]
-    ) {
+    func getSocialUpdates(userId _: Int) async throws -> SocialUpdates {
         getSocialUpdatesCallCount += 1
         await gate.waitIfPaused()
         if shouldThrowError {
             throw errorToThrow
         }
-        return (user: mockedUser, friends: [], friendRequests: [], blacklist: [])
+        return SocialUpdates(user: mockedUser, friends: [], friendRequests: [], blacklist: [])
     }
 }
 

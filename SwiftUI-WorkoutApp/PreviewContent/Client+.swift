@@ -119,12 +119,7 @@ struct MockProfileClient: ProfileClient {
         }
     }
 
-    func getSocialUpdates(userId: Int) async throws -> (
-        user: UserResponse,
-        friends: [UserResponse],
-        friendRequests: [UserResponse],
-        blacklist: [UserResponse]
-    ) {
+    func getSocialUpdates(userId: Int) async throws -> SocialUpdates {
         logger.debug("Имитируем запрос getSocialUpdates (userId=\(userId))")
         if !instantResponse {
             try await Task.sleep(for: .seconds(1))
@@ -132,11 +127,11 @@ struct MockProfileClient: ProfileClient {
         switch result {
         case .success:
             logger.debug("Успешно получили социальные обновления")
-            return (
-                .preview,
-                UserResponse.previewFriends,
-                UserResponse.previewFriendRequests,
-                []
+            return SocialUpdates(
+                user: .preview,
+                friends: UserResponse.previewFriends,
+                friendRequests: UserResponse.previewFriendRequests,
+                blacklist: []
             )
         case let .failure(error):
             throw error
@@ -209,6 +204,7 @@ struct MockFriendsClient: FriendsClient {
         }
     }
 
+    // swiftlint:disable:next inclusive_language
     func blacklistAction(user: UserResponse, option: BlacklistOption) async throws {
         logger.debug("Имитируем запрос blacklistAction (userId=\(user.id), option=\(String(describing: option)))")
         if !instantResponse {
@@ -238,6 +234,7 @@ struct MockFriendsClient: FriendsClient {
 }
 
 extension MockFriendsClient {
+    // swiftlint:disable:next inclusive_language
     func getBlacklist() async throws -> [UserResponse] {
         logger.debug("Имитируем запрос getBlacklist")
         if !instantResponse {

@@ -46,7 +46,6 @@ struct ModernPickedImagesGrid: View {
         .task(id: selectedItems) {
             isLoading = true
             do {
-                // TODO: Вывод картинок тяжелая задача, можно оптимизировать
                 let newImages = try await loadImages(from: selectedItems)
                 images.append(contentsOf: newImages)
             } catch {
