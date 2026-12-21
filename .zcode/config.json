@@ -23,7 +23,8 @@
         "command": "/usr/bin/xcrun",
         "args": [
           "mcpbridge"
-        ]
+        ],
+        "timeoutMs": 600000
       }
     }
   }
