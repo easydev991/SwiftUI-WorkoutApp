@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"${ZCODE_PROJECT_DIR}/.zcode/hooks/session-rules.py\"",
+              "timeoutMs": 5000,
+              "statusMessage": "Инжект проектных правил"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mcp": {
+    "servers": {
+      "xcode": {
+        "type": "stdio",
+        "command": "/usr/bin/xcrun",
+        "args": [
+          "mcpbridge"
+        ]
+      }
+    }
+  }
+}

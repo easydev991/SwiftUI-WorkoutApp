@@ -1,20 +1,37 @@
 *.xcbkptlist
-screenshots/screenshots.html
-SwiftUI-WorkoutApp.xcodeproj/project.xcworkspace/xcuserdata/oleg991.xcuserdatad/UserInterfaceState.xcuserstate
-SwiftUI-WorkoutApp.xcodeproj/project.xcworkspace/xcuserdata/oleg991.xcuserdatad/IDEFindNavigatorScopes.plist
-SwiftUI-WorkoutApp/.DS_Store
-fastlane/report.xml
+*.xcuserstate
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
 .DS_Store
-SwiftUI-WorkoutApp.xcodeproj/xcuserdata/oleg991.xcuserdatad/xcschemes/xcschememanagement.plist
-fastlane/screenshots/screenshots.html
+/SwiftUI-WorkoutApp.xcodeproj/xcuserdata
+SwiftUI-WorkoutApp.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+screenshots/screenshots.html
+firebase-debug.log
 
-# Swift build artifacts
-.build/
+# Build
 buildServer.json
+build/
+.build/
 
 # Fastlane
+fastlane/report.xml
 fastlane/builds/
+*.ipa
+*.dSYM.zip
+*.dSYM
+# HTML отчеты по скриншотам
+fastlane/screenshots/**/screenshots.html
 SwiftUI-WorkoutApp/GoogleService-Info.plist
 .xcodebuildmcp/config.yaml
 
+# Local secrets
+.env
+.env.local
+*.env.local
+
 __pycache__/
+
+# ZCode: артефакты воркфлоу
+.zcode/workflow-drafts/
+.zcode/workflow-runs/
