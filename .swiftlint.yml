@@ -49,3 +49,21 @@ excluded:
   - "**/.build"
   - "**/build"
   - "**/SnapshotHelper.swift"
+custom_rules:
+  # Конвенция view-фрагментов канона: var — суффикс View,
+  # func с параметрами — make…View, без параметров — var.
+  view_var_fragment_without_suffix:
+    name: "var-фрагмент без суффикса View"
+    regex: '\bvar[ \t]+(?!body\b)(?!\w*View\b)\w+[ \t]*:[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: фрагмент через var — суффикс View (var finishButtonView: some View)"
+    severity: error
+  view_func_fragment_without_make:
+    name: "func-фрагмент не по схеме make…View"
+    regex: '^(?:@?\w+[ \t]+)*(?:(?:struct|class|enum|actor)\b|extension[ \t]+(?!View\b))[^\n{]*\{\n(?:(?!^\})[^\n]*\n)*?[ \t]*(?:@?\w+[ \t]+)*func[ \t]+(?!make\w*View\b|makeBody\b|body\b)\w+[ \t]*\((?=[^()]*[^\s()])[^()]*(?:\([^()]*\)[^()]*)*\)[ \t]*(?:async[ \t]+)?(?:throws[ \t]+)?->[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: в этом типе или extension есть func-фрагмент не по схеме make…View (func makeFinishButtonView(for:) -> some View)"
+    severity: error
+  view_func_fragment_without_params:
+    name: "func-фрагмент без параметров"
+    regex: '^(?:@?\w+[ \t]+)*(?:(?:struct|class|enum|actor)\b|extension[ \t]+(?!View\b))[^\n{]*\{\n(?:(?!^\})[^\n]*\n)*?[ \t]*(?:@?\w+[ \t]+)*func[ \t]+\w+[ \t]*\([ \t\n]*\)[ \t]*(?:async[ \t]+)?(?:throws[ \t]+)?->[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: фрагмент без параметров — var xxxView: some View"
+    severity: error

@@ -20,9 +20,9 @@ public struct UserRowView: View {
 
     public var body: some View {
         if let actions {
-            friendRequestContent(with: actions)
+            makeFriendRequestView(with: actions)
         } else {
-            regularContent
+            regularContentView
                 .opacity(isEnabled ? 1 : 0.5)
         }
     }
@@ -69,12 +69,12 @@ public extension UserRowView {
 }
 
 private extension UserRowView {
-    var regularContent: some View {
+    var regularContentView: some View {
         HStack(alignment: verticalAlignment, spacing: 12) {
-            leadingImage
+            leadingImageView
             VStack(alignment: .leading, spacing: 4) {
                 userNameView
-                addressViewIfAvailable
+                addressView
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -82,12 +82,12 @@ private extension UserRowView {
         .insideCardBackground()
     }
 
-    func friendRequestContent(with actions: Mode.Actions) -> some View {
+    func makeFriendRequestView(with actions: Mode.Actions) -> some View {
         HStack(alignment: verticalAlignment, spacing: 12) {
-            leadingImage
+            leadingImageView
             VStack(alignment: .leading, spacing: 4) {
                 userNameView
-                addressViewIfAvailable
+                addressView
                 HStack(spacing: 8) {
                     Button(.accept, action: actions.accept)
                         .buttonStyle(SWButtonStyle(mode: .filled, size: .small))
@@ -102,7 +102,7 @@ private extension UserRowView {
         .padding(12)
     }
 
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(url: baseModel.imageURL, mode: .userListItem)
             .borderedCircleClipShape()
     }
@@ -118,7 +118,7 @@ private extension UserRowView {
     }
 
     @ViewBuilder
-    var addressViewIfAvailable: some View {
+    var addressView: some View {
         if !baseModel.address.isEmpty {
             Text(baseModel.address)
                 .foregroundStyle(Color.swSmallElements)

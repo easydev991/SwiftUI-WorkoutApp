@@ -12,7 +12,7 @@ struct ParticipantsScreen: View {
             LazyVStack(spacing: 12) {
                 ForEach(list) { user in
                     NavigationLink(destination: UserDetailsScreen(for: user)) {
-                        makeLabelForRow(with: user)
+                        makeLabelForRowView(with: user)
                     }
                     .disabled(user.id == defaults.mainUserInfo?.id)
                 }
@@ -22,18 +22,6 @@ struct ParticipantsScreen: View {
         .background(Color.swBackground)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func makeLabelForRow(with user: UserResponse) -> some View {
-        UserRowView(
-            mode: .regular(
-                .init(
-                    imageURL: user.avatarURL,
-                    name: user.userName ?? "",
-                    address: SWAddress(user.countryId, user.cityId)?.address ?? ""
-                )
-            )
-        )
     }
 }
 
@@ -47,6 +35,18 @@ extension ParticipantsScreen {
 }
 
 private extension ParticipantsScreen {
+    func makeLabelForRowView(with user: UserResponse) -> some View {
+        UserRowView(
+            mode: .regular(
+                .init(
+                    imageURL: user.avatarURL,
+                    name: user.userName ?? "",
+                    address: SWAddress(user.countryId, user.cityId)?.address ?? ""
+                )
+            )
+        )
+    }
+
     var title: LocalizedStringKey {
         switch mode {
         case .event:

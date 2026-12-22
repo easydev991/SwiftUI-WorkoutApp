@@ -37,7 +37,7 @@ private extension MainUserProfileScreen {
     var authorizedContentView: some View {
         ScrollView {
             if let user = defaults.mainUserInfo {
-                makeProfileContent(for: user)
+                makeProfileContentView(for: user)
             }
         }
         .frame(maxWidth: .infinity)
@@ -45,39 +45,39 @@ private extension MainUserProfileScreen {
         .refreshable { await askForUserInfo(refresh: true) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                searchUsersButton
+                searchUsersButtonView
             }
         }
     }
 
-    func makeProfileContent(for user: UserResponse) -> some View {
+    func makeProfileContentView(for user: UserResponse) -> some View {
         VStack(spacing: 0) {
-            ProfileViews.makeUserInfo(for: user)
+            ProfileViews.makeUserInfoView(for: user)
                 .id(defaults.mainUserInfo?.avatarURL)
-            editProfileButton
+            editProfileButtonView
                 .swBadge(user.badgeValue)
             VStack(spacing: 12) {
-                ProfileViews.makeFriends(
+                ProfileViews.makeFriendsView(
                     for: user,
                     isMainUser: true,
                     friendRequestsCount: defaults.friendRequestsList.count
                 )
-                ProfileViews.makeUsedParks(for: user)
-                ProfileViews.makeAddedParks(for: user)
-                ProfileViews.makeJournals(for: user, isMainUser: true)
-                blacklistButtonIfNeeded
+                ProfileViews.makeUsedParksView(for: user)
+                ProfileViews.makeAddedParksView(for: user)
+                ProfileViews.makeJournalsView(for: user, isMainUser: true)
+                blocklistButtonView
             }
-            logoutButton
+            logoutButtonView
         }
         .padding(.horizontal)
     }
 
-    var searchUsersButton: some View {
+    var searchUsersButtonView: some View {
         Button {
             analytics.log(.userAction(action: .searchUsers))
             showSearchUsersScreen = true
         } label: {
-            Icons.Regular.magnifyingglass.view
+            Icons.Regular.magnifyingglass.imageView
         }
         .tint(.accent)
         .accessibilityIdentifier("searchUsersButton")
@@ -88,7 +88,7 @@ private extension MainUserProfileScreen {
         }
     }
 
-    var editProfileButton: some View {
+    var editProfileButtonView: some View {
         NavigationLink(destination: EditProfileScreen()) {
             Text("Изменить профиль")
         }
@@ -96,21 +96,21 @@ private extension MainUserProfileScreen {
         .padding(.bottom, 24)
     }
 
-    var blacklistButtonIfNeeded: some View {
+    var blocklistButtonView: some View {
         ZStack {
-            if !defaults.blacklistedUsers.isEmpty {
-                NavigationLink(destination: BlackListScreen()) {
+            if !defaults.blocklistedUsers.isEmpty {
+                NavigationLink(destination: BlockListScreen()) {
                     FormRowView(
                         title: "Черный список",
-                        trailingContent: .textWithChevron(defaults.blacklistedUsersCountString)
+                        trailingContent: .textWithChevron(defaults.blocklistedUsersCountString)
                     )
                 }
             }
         }
-        .animation(.default, value: defaults.blacklistedUsers.isEmpty)
+        .animation(.default, value: defaults.blocklistedUsers.isEmpty)
     }
 
-    var logoutButton: some View {
+    var logoutButtonView: some View {
         Button("Выйти") { showLogoutDialog = true }
             .foregroundStyle(Color.swSmallElements)
             .padding(.top, 36)

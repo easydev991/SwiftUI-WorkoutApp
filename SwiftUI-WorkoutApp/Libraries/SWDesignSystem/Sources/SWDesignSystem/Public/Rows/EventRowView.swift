@@ -21,11 +21,11 @@ public struct EventRowView: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            leadingImage
+            leadingImageView
             VStack(alignment: .leading, spacing: 8) {
-                eventTitle
-                eventDateTimeInfo
-                locationInfoIfNeeded
+                eventTitleView
+                eventDateTimeInfoView
+                locationInfoView
             }
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -34,11 +34,11 @@ public struct EventRowView: View {
 }
 
 private extension EventRowView {
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(url: imageURL, mode: .eventListItem)
     }
 
-    var eventTitle: some View {
+    var eventTitleView: some View {
         Text(title)
             .foregroundStyle(Color.swMainText)
             .font(.headline)
@@ -46,7 +46,7 @@ private extension EventRowView {
             .multilineTextAlignment(.leading)
     }
 
-    var eventDateTimeInfo: some View {
+    var eventDateTimeInfoView: some View {
         HStack(spacing: 6) {
             SystemImageWithFrame(Icons.Regular.clock.rawValue, isCircle: false)
             Text(dateTimeText)
@@ -58,7 +58,7 @@ private extension EventRowView {
     }
 
     @ViewBuilder
-    var locationInfoIfNeeded: some View {
+    var locationInfoView: some View {
         if let locationText {
             HStack(spacing: 6) {
                 SystemImageWithFrame(Icons.Regular.location.rawValue)

@@ -204,9 +204,8 @@ struct MockFriendsClient: FriendsClient {
         }
     }
 
-    // swiftlint:disable:next inclusive_language
-    func blacklistAction(user: UserResponse, option: BlacklistOption) async throws {
-        logger.debug("Имитируем запрос blacklistAction (userId=\(user.id), option=\(String(describing: option)))")
+    func blocklistAction(user: UserResponse, option: BlocklistOption) async throws {
+        logger.debug("Имитируем запрос blocklistAction (userId=\(user.id), option=\(String(describing: option)))")
         if !instantResponse {
             try await Task.sleep(for: .seconds(1))
         }
@@ -234,9 +233,8 @@ struct MockFriendsClient: FriendsClient {
 }
 
 extension MockFriendsClient {
-    // swiftlint:disable:next inclusive_language
-    func getBlacklist() async throws -> [UserResponse] {
-        logger.debug("Имитируем запрос getBlacklist")
+    func getBlocklist() async throws -> [UserResponse] {
+        logger.debug("Имитируем запрос getBlocklist")
         if !instantResponse {
             try await Task.sleep(for: .seconds(1))
         }

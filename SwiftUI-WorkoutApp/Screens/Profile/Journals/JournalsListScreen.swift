@@ -27,7 +27,7 @@ struct JournalsListScreen: View {
                 .animation(.default, value: currentState)
                 .frame(maxWidth: .infinity)
                 .padding([.top, .horizontal])
-                .sheet(item: $journalToEdit, content: showSettingsSheet)
+                .sheet(item: $journalToEdit, content: makeSettingsSheetView)
         }
         .overlay {
             EmptyContentView(
@@ -43,14 +43,14 @@ struct JournalsListScreen: View {
             isPresented: $showDeleteDialog,
             titleVisibility: .visible
         ) {
-            deleteJournalButton
+            deleteJournalButtonView
         }
-        .sheet(isPresented: $isCreatingJournal) { newJournalSheet }
+        .sheet(isPresented: $isCreatingJournal) { newJournalSheetView }
         .task { await askForJournals() }
         .refreshable { await askForJournals(refresh: true) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                addJournalButton
+                addJournalButtonView
             }
         }
         .onDisappear(perform: cancelTasks)
@@ -99,10 +99,10 @@ private extension JournalsListScreen {
     }
 
     @ViewBuilder
-    var addJournalButton: some View {
+    var addJournalButtonView: some View {
         if showAddJournalButton {
             Button(action: showNewJournalSheet) {
-                Icons.Regular.plus.view
+                Icons.Regular.plus.imageView
                     .symbolVariant(.circle)
             }
             .tint(.accent)
@@ -145,7 +145,7 @@ private extension JournalsListScreen {
         defaults.isAuthorized && isMainUser
     }
 
-    var newJournalSheet: some View {
+    var newJournalSheetView: some View {
         SendMessageScreen(
             header: "Новый дневник",
             placeholder: "Создай первую запись в дневнике",
@@ -160,7 +160,7 @@ private extension JournalsListScreen {
         !currentState.isLoading && !newJournalTitle.isEmpty
     }
 
-    var deleteJournalButton: some View {
+    var deleteJournalButtonView: some View {
         Button(role: .destructive) {
             analytics.log(.userAction(action: .deleteJournal))
             guard !SWAlert.shared.presentNoConnection(isNetworkConnected), let journalId = journalIdToDelete,
@@ -202,7 +202,7 @@ private extension JournalsListScreen {
         journalToEdit = journal
     }
 
-    func showSettingsSheet(for journal: JournalResponse) -> some View {
+    func makeSettingsSheetView(for journal: JournalResponse) -> some View {
         JournalSettingsScreen(with: journal, updatedClbk: update)
     }
 

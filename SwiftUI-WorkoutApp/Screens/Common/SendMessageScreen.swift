@@ -34,7 +34,7 @@ struct SendMessageScreen: View {
             VStack {
                 textView
                 Spacer()
-                sendButton
+                sendButtonView
             }
             .padding([.horizontal, .bottom])
         }
@@ -45,7 +45,7 @@ struct SendMessageScreen: View {
 }
 
 private extension SendMessageScreen {
-    var sendButton: some View {
+    var sendButtonView: some View {
         Button("Отправить") {
             guard !SWAlert.shared.presentNoConnection(isNetworkConnected) else { return }
             isFocused = false

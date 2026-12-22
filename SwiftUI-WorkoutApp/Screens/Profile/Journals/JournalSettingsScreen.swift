@@ -28,10 +28,10 @@ struct JournalSettingsScreen: View {
     var body: some View {
         ContentInSheet(title: "Настройки дневника", spacing: 0) {
             VStack(spacing: 22) {
-                journalTitleTextField
-                visibilitySettings
-                commentsSettings
-                saveButton
+                journalTitleTextFieldView
+                visibilitySettingsView
+                commentsSettingsView
+                saveButtonView
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding([.top, .horizontal])
@@ -43,7 +43,7 @@ struct JournalSettingsScreen: View {
 }
 
 private extension JournalSettingsScreen {
-    var journalTitleTextField: some View {
+    var journalTitleTextFieldView: some View {
         SWTextField(
             placeholder: "Название дневника",
             text: $journal.title,
@@ -52,7 +52,7 @@ private extension JournalSettingsScreen {
         .focused($isTextFieldFocused)
     }
 
-    var visibilitySettings: some View {
+    var visibilitySettingsView: some View {
         SectionView(headerWithPadding: "Кто видит записи", mode: .regular) {
             Picker(
                 "Доступ на просмотр",
@@ -66,7 +66,7 @@ private extension JournalSettingsScreen {
         }
     }
 
-    var commentsSettings: some View {
+    var commentsSettingsView: some View {
         SectionView(headerWithPadding: "Кто может оставлять комментарии", mode: .regular) {
             Picker("Доступ на комментирование", selection: $journal.commentAccessType) {
                 ForEach(options, id: \.self) {
@@ -78,7 +78,7 @@ private extension JournalSettingsScreen {
         .padding(.bottom, 20)
     }
 
-    var saveButton: some View {
+    var saveButtonView: some View {
         Button("Сохранить", action: saveChanges)
             .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
             .disabled(isSaveButtonDisabled)

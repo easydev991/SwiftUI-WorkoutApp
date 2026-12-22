@@ -59,15 +59,15 @@ enum Endpoint {
 
     // MARK: Получить черный список пользователей
     /// **GET** ${API}/blacklist
-    case getBlacklist
+    case getBlocklist
 
     // MARK: Добавить пользователя в черный список
     /// **POST** ${API}/blacklist/<user_id>
-    case addToBlacklist(_ userId: Int)
+    case addToBlocklist(_ userId: Int)
 
     // MARK: Удалить пользователя из черного списка
     /// **DELETE** ${API}/blacklist/<user_id>
-    case deleteFromBlacklist(_ userId: Int)
+    case deleteFromBlocklist(_ userId: Int)
 
     // MARK: Найти пользователей по логину
     /// **GET** ${API}/users/search?name=<user_login>
@@ -275,10 +275,10 @@ extension Endpoint {
         case let .sendFriendRequest(userId),
              let .deleteFriend(userId):
             "/friends/\(userId)"
-        case .getBlacklist:
+        case .getBlocklist:
             "/blacklist"
-        case let .addToBlacklist(userId),
-             let .deleteFromBlacklist(userId):
+        case let .addToBlocklist(userId),
+             let .deleteFromBlocklist(userId):
             "/blacklist/\(userId)"
         case .findUsers:
             "/users/search"
@@ -357,20 +357,20 @@ extension Endpoint {
         case .registration, .login, .editUser, .resetPassword,
              .changePassword, .acceptFriendRequest, .sendFriendRequest,
              .addCommentToPark, .editParkComment, .postTrainHere,
-             .createEvent, .editEvent, .postGoToEvent, .addToBlacklist,
+             .createEvent, .editEvent, .postGoToEvent, .addToBlocklist,
              .addCommentToEvent, .editEventComment, .sendMessageTo,
              .createJournal, .markAsRead, .saveJournalEntry,
              .createPark, .editPark:
             .post
         case .getUser, .getFriendsForUser, .getFriendRequests,
              .getAllParks, .getPark,
-             .findUsers, .getParksForUser, .getBlacklist,
+             .findUsers, .getParksForUser, .getBlocklist,
              .getFutureEvents, .getPastEvents, .getEvent,
              .getDialogs, .getMessages, .getJournals,
              .getJournal, .getJournalEntries,
              .getUpdatedParks, .getCountries:
             .get
-        case .declineFriendRequest, .deleteFriend, .deleteFromBlacklist,
+        case .declineFriendRequest, .deleteFriend, .deleteFromBlocklist,
              .deleteParkComment, .deleteTrainHere,
              .deleteUser, .deleteGoToEvent,
              .deleteEventComment, .deleteEvent,
@@ -418,8 +418,8 @@ extension Endpoint {
         switch self {
         case .login, .getUser, .getFriendsForUser, .getFriendRequests,
              .acceptFriendRequest, .declineFriendRequest, .findUsers,
-             .sendFriendRequest, .deleteFriend, .getBlacklist,
-             .addToBlacklist, .deleteFromBlacklist,
+             .sendFriendRequest, .deleteFriend, .getBlocklist,
+             .addToBlocklist, .deleteFromBlocklist,
              .getPark, .deleteParkComment, .getParksForUser,
              .postTrainHere, .deleteTrainHere, .deleteUser,
              .getFutureEvents, .getPastEvents, .getEvent,

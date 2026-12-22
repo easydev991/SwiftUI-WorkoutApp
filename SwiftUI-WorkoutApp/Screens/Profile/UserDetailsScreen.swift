@@ -14,10 +14,10 @@ struct UserDetailsScreen: View {
     @State private var isLoading = false
     @State private var socialActions = SocialActions()
     @State private var messagingModel = MessagingModel()
-    @State private var showBlacklistConfirmation = false
+    @State private var showBlocklistConfirmation = false
     @State private var friendActionTask: Task<Void, Never>?
     @State private var sendMessageTask: Task<Void, Never>?
-    @State private var blacklistUserTask: Task<Void, Never>?
+    @State private var blocklistUserTask: Task<Void, Never>?
     @State private var user: UserResponse
 
     init(for user: UserResponse?) {
@@ -31,13 +31,13 @@ struct UserDetailsScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                ProfileViews.makeUserInfo(for: user)
-                communicationSection
+                ProfileViews.makeUserInfoView(for: user)
+                communicationSectionView
                 VStack(spacing: 12) {
-                    ProfileViews.makeFriends(for: user)
-                    ProfileViews.makeUsedParks(for: user)
-                    ProfileViews.makeAddedParks(for: user)
-                    ProfileViews.makeJournals(for: user)
+                    ProfileViews.makeFriendsView(for: user)
+                    ProfileViews.makeUsedParksView(for: user)
+                    ProfileViews.makeAddedParksView(for: user)
+                    ProfileViews.makeJournalsView(for: user)
                 }
             }
             .padding(.horizontal)
@@ -47,7 +47,7 @@ struct UserDetailsScreen: View {
         .background(Color.swBackground)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                blockUserButton
+                blockUserButtonView
             }
         }
         .onDisappear(perform: cancelTasks)
@@ -60,11 +60,11 @@ struct UserDetailsScreen: View {
 }
 
 private extension UserDetailsScreen {
-    var communicationSection: some View {
+    var communicationSectionView: some View {
         VStack(spacing: 12) {
             Button("Сообщение") { messagingModel.recipient = user }
                 .buttonStyle(SWButtonStyle(icon: .message, mode: .filled, size: .large))
-                .sheet(item: $messagingModel.recipient) { messageSheet(for: $0) }
+                .sheet(item: $messagingModel.recipient) { makeMessageSheetView(for: $0) }
             Button(socialActions.friend.description) { performFriendAction() }
                 .buttonStyle(
                     SWButtonStyle(
@@ -80,32 +80,32 @@ private extension UserDetailsScreen {
                 }
         }
         .padding(.bottom, 24)
-        .disabled(socialActions.isBlacklisted)
+        .disabled(socialActions.isBlocklisted)
     }
 
-    var blockUserButton: some View {
+    var blockUserButtonView: some View {
         Button {
-            showBlacklistConfirmation.toggle()
+            showBlocklistConfirmation.toggle()
         } label: {
             Label(
-                socialActions.blacklist.title,
+                socialActions.blocklist.title,
                 systemImage: Icons.Regular.exclamation.rawValue
             )
-            .symbolVariant(socialActions.isBlacklisted ? .fill : .none)
+            .symbolVariant(socialActions.isBlocklisted ? .fill : .none)
         }
         .tint(.accent)
         .disabled(isLoading)
         .confirmationDialog(
-            socialActions.blacklist.dialogTitle,
-            isPresented: $showBlacklistConfirmation,
+            socialActions.blocklist.dialogTitle,
+            isPresented: $showBlocklistConfirmation,
             titleVisibility: .visible
         ) {
             Button(
-                socialActions.blacklist.title,
+                socialActions.blocklist.title,
                 role: .destructive
-            ) { performBlacklistAction() }
+            ) { performBlocklistAction() }
         } message: {
-            Text(socialActions.blacklist.dialogMessage)
+            Text(socialActions.blocklist.dialogMessage)
         }
     }
 
@@ -139,11 +139,11 @@ private extension UserDetailsScreen {
         }
     }
 
-    func performBlacklistAction() {
-        analytics.log(.userAction(action: socialActions.analyticsBlacklistAction))
+    func performBlocklistAction() {
+        analytics.log(.userAction(action: socialActions.analyticsBlocklistAction))
         guard !SWAlert.shared.presentNoConnection(isNetworkConnected) else { return }
         isLoading = true
-        blacklistUserTask = Task {
+        blocklistUserTask = Task {
             do {
                 #if DEBUG
                 let client: FriendsClient = Constants.isUITest
@@ -152,19 +152,19 @@ private extension UserDetailsScreen {
                 #else
                 let client: FriendsClient = SWClient(with: defaults.authHelper)
                 #endif
-                try await client.blacklistAction(
-                    user: user, option: socialActions.blacklist
+                try await client.blocklistAction(
+                    user: user, option: socialActions.blocklist
                 )
-                defaults.updateBlacklist(option: socialActions.blacklist, user: user)
+                defaults.updateBlocklist(option: socialActions.blocklist, user: user)
                 SWAlert.shared.presentDefaultUIKit(
                     title: Strings.doneTitle,
-                    message: socialActions.blacklist.result
+                    message: socialActions.blocklist.result
                 )
-                switch socialActions.blacklist {
+                switch socialActions.blocklist {
                 case .add:
-                    socialActions.blacklist = .remove
+                    socialActions.blocklist = .remove
                 case .remove:
-                    socialActions.blacklist = .add
+                    socialActions.blocklist = .add
                 }
             } catch {
                 analytics.log(.appError(kind: .unblockFailed, error: error))
@@ -186,12 +186,12 @@ private extension UserDetailsScreen {
         }
         let isPersonInFriendList = defaults.friendsIdsList.contains(user.id)
         socialActions.friend = isPersonInFriendList ? .remove : .add
-        let isPersonBlocked = defaults.blacklistedUsers.map(\.id).contains(user.id)
-        socialActions.blacklist = isPersonBlocked ? .remove : .add
+        let isPersonBlocked = defaults.blocklistedUsers.map(\.id).contains(user.id)
+        socialActions.blocklist = isPersonBlocked ? .remove : .add
         isLoading = false
     }
 
-    func messageSheet(for recipient: UserResponse) -> some View {
+    func makeMessageSheetView(for recipient: UserResponse) -> some View {
         SendMessageScreen(
             header: .init(recipient.messageFor),
             text: $messagingModel.message,
@@ -241,7 +241,7 @@ private extension UserDetailsScreen {
     }
 
     func cancelTasks() {
-        [friendActionTask, sendMessageTask, blacklistUserTask].forEach { $0?.cancel() }
+        [friendActionTask, sendMessageTask, blocklistUserTask].forEach { $0?.cancel() }
     }
 }
 
@@ -249,18 +249,18 @@ private extension UserDetailsScreen {
     struct SocialActions {
         var friend = FriendAction.add
         var isFriendRequestSent = false
-        var blacklist = BlacklistOption.add
+        var blocklist = BlocklistOption.add
 
         var analyticsFriendAction: AnalyticsEvent.UserAction {
             friend == .add ? .addFriend : .removeFriend
         }
 
-        var analyticsBlacklistAction: AnalyticsEvent.UserAction {
-            blacklist == .remove ? .unblockUser : .blockUser
+        var analyticsBlocklistAction: AnalyticsEvent.UserAction {
+            blocklist == .remove ? .unblockUser : .blockUser
         }
 
-        var isBlacklisted: Bool {
-            blacklist == .remove
+        var isBlocklisted: Bool {
+            blocklist == .remove
         }
     }
 }

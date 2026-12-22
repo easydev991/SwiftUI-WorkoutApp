@@ -78,12 +78,12 @@ private extension EventFormScreen {
     var scrollView: some View {
         ScrollView {
             VStack(spacing: 16) {
-                eventNameSection
-                descriptionSection
-                parkSection
-                datePickerSection
-                pickedImagesGrid
-                saveButton
+                eventNameSectionView
+                descriptionSectionView
+                parkSectionView
+                datePickerSectionView
+                pickedImagesGridView
+                saveButtonView
             }
             .padding()
         }
@@ -95,7 +95,7 @@ private extension EventFormScreen {
         .toolbar {
             if showTopLeadingButton {
                 ToolbarItem(placement: .topBarLeading) {
-                    backButton
+                    backButtonView
                 }
             }
         }
@@ -117,7 +117,7 @@ private extension EventFormScreen {
         .trackScreen(.eventForm)
     }
 
-    var eventNameSection: some View {
+    var eventNameSectionView: some View {
         SectionView(header: "Название", mode: .regular) {
             SWTextField(
                 placeholder: "Название мероприятия",
@@ -129,11 +129,11 @@ private extension EventFormScreen {
         }
     }
 
-    var parkSection: some View {
+    var parkSectionView: some View {
         SectionView(header: "Площадка", mode: .regular) {
             switch mode {
             case .regularCreate, .editExisting:
-                NavigationLink(destination: userParksScreen) {
+                NavigationLink(destination: userParksScreenView) {
                     ListRowView(
                         leadingContent: .text(eventForm.parkName),
                         trailingContent: .chevron
@@ -152,7 +152,7 @@ private extension EventFormScreen {
     /// Площадки, где тренируется пользователь
     ///
     /// `canShowParkPicker` проверяет на существование `userId`
-    var userParksScreen: some View {
+    var userParksScreenView: some View {
         ParksListScreen(
             mode: .event(
                 userId: defaults.mainUserInfo?.id ?? 0,
@@ -164,7 +164,7 @@ private extension EventFormScreen {
         )
     }
 
-    var datePickerSection: some View {
+    var datePickerSectionView: some View {
         VStack(spacing: 16) {
             SWDivider()
             DatePicker(
@@ -177,7 +177,7 @@ private extension EventFormScreen {
         .padding(.bottom, 10)
     }
 
-    var descriptionSection: some View {
+    var descriptionSectionView: some View {
         SectionView(header: "Описание", mode: .regular) {
             SWTextEditor(
                 text: $eventForm.description,
@@ -189,7 +189,7 @@ private extension EventFormScreen {
         }
     }
 
-    var pickedImagesGrid: some View {
+    var pickedImagesGridView: some View {
         PickedImagesGrid(
             images: $newImages,
             selectionLimit: eventForm.imagesLimit
@@ -199,7 +199,7 @@ private extension EventFormScreen {
         }
     }
 
-    var saveButton: some View {
+    var saveButtonView: some View {
         Button("Сохранить") {
             analytics.log(.userAction(action: .saveEvent))
             guard !SWAlert.shared.presentNoConnection(isNetworkConnected) else { return }
@@ -251,7 +251,7 @@ private extension EventFormScreen {
         }
     }
 
-    var backButton: some View {
+    var backButtonView: some View {
         Group {
             switch mode {
             case .regularCreate, .createForSelected:

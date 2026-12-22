@@ -41,7 +41,7 @@ extension UserDefaultsIsolatedTests {
             try defaultsService.saveUserInfo(userInfo)
             try defaultsService.saveFriendsIds([1, 2, 3])
             try defaultsService.saveFriendRequests([userInfo])
-            try defaultsService.saveBlacklist([userInfo])
+            try defaultsService.saveBlocklist([userInfo])
             defaultsService.saveUnreadMessagesCount(5)
 
             defaultsService.triggerLogout(manually: true)
@@ -49,7 +49,7 @@ extension UserDefaultsIsolatedTests {
             #expect(defaultsService.mainUserInfo == nil)
             #expect(defaultsService.friendsIdsList.isEmpty)
             #expect(defaultsService.friendRequestsList.isEmpty)
-            #expect(defaultsService.blacklistedUsers.isEmpty)
+            #expect(defaultsService.blocklistedUsers.isEmpty)
             #expect(defaultsService.unreadMessagesCount == 0)
         }
 
@@ -61,7 +61,7 @@ extension UserDefaultsIsolatedTests {
             try defaultsService.saveUserInfo(userInfo)
             try defaultsService.saveFriendsIds([1, 2, 3])
             try defaultsService.saveFriendRequests([userInfo])
-            try defaultsService.saveBlacklist([userInfo])
+            try defaultsService.saveBlocklist([userInfo])
             defaultsService.saveUnreadMessagesCount(5)
 
             defaultsService.triggerLogout(manually: false)
@@ -69,7 +69,7 @@ extension UserDefaultsIsolatedTests {
             #expect(defaultsService.mainUserInfo == nil)
             #expect(defaultsService.friendsIdsList.isEmpty)
             #expect(defaultsService.friendRequestsList.isEmpty)
-            #expect(defaultsService.blacklistedUsers.isEmpty)
+            #expect(defaultsService.blocklistedUsers.isEmpty)
             #expect(defaultsService.unreadMessagesCount == 0)
         }
 
@@ -85,7 +85,7 @@ extension UserDefaultsIsolatedTests {
             try defaultsService.saveUserInfo(userInfo)
             try defaultsService.saveFriendsIds([1, 2, 3])
             try defaultsService.saveFriendRequests([userInfo])
-            try defaultsService.saveBlacklist([userInfo])
+            try defaultsService.saveBlocklist([userInfo])
             defaultsService.saveUnreadMessagesCount(5)
 
             mockAuthHelper.setAuthData(nil)
@@ -95,7 +95,7 @@ extension UserDefaultsIsolatedTests {
             #expect(defaultsService.mainUserInfo == nil)
             #expect(defaultsService.friendsIdsList.isEmpty)
             #expect(defaultsService.friendRequestsList.isEmpty)
-            #expect(defaultsService.blacklistedUsers.isEmpty)
+            #expect(defaultsService.blocklistedUsers.isEmpty)
             #expect(defaultsService.unreadMessagesCount == 0)
             #expect(mockAuthHelper.triggerLogoutCallCount == 0)
         }
@@ -124,7 +124,7 @@ extension UserDefaultsIsolatedTests {
             #expect(defaultsService.mainUserInfo == nil)
             #expect(defaultsService.friendsIdsList.isEmpty)
             #expect(defaultsService.friendRequestsList.isEmpty)
-            #expect(defaultsService.blacklistedUsers.isEmpty)
+            #expect(defaultsService.blocklistedUsers.isEmpty)
             #expect(defaultsService.unreadMessagesCount == 0)
             #expect(mockAuthHelper.triggerLogoutCallCount == 0)
         }

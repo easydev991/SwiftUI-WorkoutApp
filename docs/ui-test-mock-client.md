@@ -60,7 +60,7 @@
 
 ## Инициализация приложения для UI-тестов
 
-В `init()` приложения (`SwiftUI_WorkoutAppApp.swift`) используется условная инициализация:
+В `init()` приложения (`SwiftUIWorkoutAppApp.swift`) используется условная инициализация:
 
 - При аргументе "UITest" (проверяется через `Constants.isUITest`): создаются `MockAuthHelper` и передается флаг `isUITest: true` в ViewModels
 - Отключаются анимации (`UIView.setAnimationsEnabled(false)`)

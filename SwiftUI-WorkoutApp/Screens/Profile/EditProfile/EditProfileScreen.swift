@@ -27,21 +27,21 @@ struct EditProfileScreen: View {
         VStack(spacing: 12) {
             ScrollView {
                 VStack(spacing: 12) {
-                    avatarPicker
-                    loginField
-                    emailField
-                    nameField
-                    changePasswordButton
+                    avatarPickerView
+                    loginFieldView
+                    emailFieldView
+                    nameFieldView
+                    changePasswordButtonView
                     VStack(spacing: 4) {
-                        genderPicker
-                        birthdayPicker
-                        countryPicker
-                        cityPicker
+                        genderPickerView
+                        birthdayPickerView
+                        countryPickerView
+                        cityPickerView
                     }
                 }
                 .padding()
             }
-            saveChangesButton
+            saveChangesButtonView
         }
         .loadingOverlay(if: isLoading)
         .background(Color.swBackground)
@@ -63,7 +63,7 @@ private extension EditProfileScreen {
         let uiImage: UIImage
     }
 
-    var loginField: some View {
+    var loginFieldView: some View {
         SWTextField(
             placeholder: userForm.placeholder(.userName),
             text: $userForm.userName,
@@ -72,7 +72,7 @@ private extension EditProfileScreen {
         .focused($focus, equals: .login)
     }
 
-    var emailField: some View {
+    var emailFieldView: some View {
         SWTextField(
             placeholder: userForm.placeholder(.email),
             text: $userForm.email,
@@ -81,7 +81,7 @@ private extension EditProfileScreen {
         .focused($focus, equals: .email)
     }
 
-    var nameField: some View {
+    var nameFieldView: some View {
         SWTextField(
             placeholder: userForm.placeholder(.fullname),
             text: $userForm.fullName,
@@ -90,13 +90,13 @@ private extension EditProfileScreen {
         .focused($focus, equals: .fullName)
     }
 
-    var changePasswordButton: some View {
+    var changePasswordButtonView: some View {
         NavigationLink(destination: ChangePasswordScreen()) {
             ListRowView(leadingContent: .iconWithText(.key, "Изменить пароль"), trailingContent: .chevron)
         }
     }
 
-    var avatarPicker: some View {
+    var avatarPickerView: some View {
         VStack(spacing: 20) {
             Group {
                 if let model = newAvatarImageModel {
@@ -139,7 +139,7 @@ private extension EditProfileScreen {
         }
     }
 
-    var genderPicker: some View {
+    var genderPickerView: some View {
         Menu {
             Picker("", selection: $userForm.genderCode) {
                 ForEach([Gender.male, Gender.female], id: \.code) {
@@ -157,7 +157,7 @@ private extension EditProfileScreen {
         }
     }
 
-    var birthdayPicker: some View {
+    var birthdayPickerView: some View {
         HStack(spacing: 12) {
             ListRowView.LeadingContent.makeIconView(with: Icons.Regular.calendar)
             DatePicker(
@@ -170,7 +170,7 @@ private extension EditProfileScreen {
         .padding(.vertical, 16)
     }
 
-    var countryPicker: some View {
+    var countryPickerView: some View {
         NavigationLink {
             ItemListScreen(
                 mode: .country,
@@ -193,7 +193,7 @@ private extension EditProfileScreen {
         .padding(.bottom, 6)
     }
 
-    var cityPicker: some View {
+    var cityPickerView: some View {
         NavigationLink {
             ItemListScreen(
                 mode: .city,
@@ -218,7 +218,7 @@ private extension EditProfileScreen {
         }
     }
 
-    var saveChangesButton: some View {
+    var saveChangesButtonView: some View {
         Button("Сохранить", action: saveChangesAction)
             .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
             .padding([.horizontal, .bottom])
@@ -228,7 +228,7 @@ private extension EditProfileScreen {
     func prepareLocationsAndUserForm() {
         guard locations.isEmpty else { return }
         do {
-            locations = try .init()
+            locations = try .init(countries: SWAddress.countries())
             if let userInfo = defaults.mainUserInfo {
                 oldUserForm = .init(userInfo)
                 oldUserForm.country = locations.countries
@@ -296,15 +296,8 @@ private extension EditProfileScreen {
         case .city: .cityList
         case .country: .countryList
         }
-        mode.sendFeedback(source: source, analytics: analytics)
-    }
-}
-
-private extension EditProfileLocations {
-    /// Инициализирует модель данными из сохраненного `JSON`, если это возможно
-    init() throws {
-        let allCountries = try SWAddress.countries()
-        self.init(countries: allCountries)
+        analytics.log(.userAction(action: .sendFeedback(source: source)))
+        mode.sendFeedback()
     }
 }
 

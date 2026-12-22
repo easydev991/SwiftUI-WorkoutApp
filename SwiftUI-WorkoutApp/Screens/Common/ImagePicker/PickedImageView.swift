@@ -27,7 +27,7 @@ struct PickedImageView: View {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(Color.swAddPhotoButton)
                     .overlay {
-                        Icons.Regular.plus.view
+                        Icons.Regular.plus.imageView
                             .foregroundStyle(Color.swSmallElements)
                     }
                     .scaledToFill()

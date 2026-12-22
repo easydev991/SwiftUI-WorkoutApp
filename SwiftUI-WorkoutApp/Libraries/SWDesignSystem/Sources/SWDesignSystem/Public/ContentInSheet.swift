@@ -19,7 +19,7 @@ public struct ContentInSheet<Content: View>: View {
 
     public var body: some View {
         VStack(spacing: spacing) {
-            headerForSheet
+            headerView
             content
         }
         .background(Color.swBackground)
@@ -27,7 +27,7 @@ public struct ContentInSheet<Content: View>: View {
 }
 
 private extension ContentInSheet {
-    var headerForSheet: some View {
+    var headerView: some View {
         Text(title)
             .font(.headline)
             .foregroundStyle(Color.swMainText)

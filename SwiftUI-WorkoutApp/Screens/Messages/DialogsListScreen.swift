@@ -43,15 +43,15 @@ private extension DialogsListScreen {
                 Strings.Alert.deleteDialog,
                 isPresented: $indexToDelete.mappedToBool(),
                 titleVisibility: .visible
-            ) { deleteDialogButton }
+            ) { deleteDialogButtonView }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if viewModel.currentState.isReadyAndEmpty {
-                        refreshButton
+                        refreshButtonView
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    friendListButton
+                    friendListButtonView
                 }
             }
             .navigationDestination(for: DialogResponse.self) { dialog in
@@ -82,7 +82,7 @@ private extension DialogsListScreen {
                 } else {
                     List {
                         ForEach(dialogs) { model in
-                            dialogListItem(model)
+                            makeDialogListItemView(model)
                                 .listRowInsets(.init(top: 12, leading: 16, bottom: 12, trailing: 16))
                                 .listRowBackground(Color.swBackground)
                                 .listRowSeparator(.hidden)
@@ -101,23 +101,23 @@ private extension DialogsListScreen {
         }
     }
 
-    var refreshButton: some View {
+    var refreshButtonView: some View {
         Button {
             refreshTask = Task { await askForDialogs() }
         } label: {
-            Icons.Regular.refresh.view
+            Icons.Regular.refresh.imageView
         }
         .tint(.accent)
         .disabled(viewModel.currentState.isLoading)
     }
 
     @ViewBuilder
-    var friendListButton: some View {
+    var friendListButtonView: some View {
         if hasFriends || viewModel.currentState.isReadyAndNotEmpty {
             Button {
                 openFriendList.toggle()
             } label: {
-                Icons.Regular.plus.view.symbolVariant(.circle)
+                Icons.Regular.plus.imageView.symbolVariant(.circle)
             }
             .tint(.accent)
         }
@@ -130,7 +130,7 @@ private extension DialogsListScreen {
         )
     }
 
-    func dialogListItem(_ model: DialogResponse) -> some View {
+    func makeDialogListItemView(_ model: DialogResponse) -> some View {
         NavigationLink(value: model) {
             DialogRowView(
                 model: .init(
@@ -144,7 +144,7 @@ private extension DialogsListScreen {
         }
     }
 
-    var deleteDialogButton: some View {
+    var deleteDialogButtonView: some View {
         Button(role: .destructive) {
             deleteAction(at: indexToDelete)
         } label: {

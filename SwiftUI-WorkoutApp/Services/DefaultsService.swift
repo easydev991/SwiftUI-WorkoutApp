@@ -42,8 +42,8 @@ final class DefaultsService: ObservableObject {
     @AppStorage(Key.friendRequests.rawValue)
     private var friendRequests = Data()
 
-    @AppStorage(Key.blacklist.rawValue)
-    private var blacklist = Data()
+    @AppStorage(Key.blocklist.rawValue)
+    private var blocklist = Data()
 
     var hasParks: Bool {
         mainUserInfo?.hasUsedParks == true
@@ -69,18 +69,18 @@ final class DefaultsService: ObservableObject {
         mainUserInfo?.cityId
     }
 
-    var blacklistedUsers: [UserResponse] {
-        if let array = try? JSONDecoder().decode([UserResponse].self, from: blacklist) {
+    var blocklistedUsers: [UserResponse] {
+        if let array = try? JSONDecoder().decode([UserResponse].self, from: blocklist) {
             array
         } else {
             []
         }
     }
 
-    var blacklistedUsersCountString: String {
+    var blocklistedUsersCountString: String {
         String.localizedStringWithFormat(
             NSLocalizedString("usersCount", comment: ""),
-            blacklistedUsers.count
+            blocklistedUsers.count
         )
     }
 
@@ -142,19 +142,19 @@ final class DefaultsService: ObservableObject {
         friendRequests = try JSONEncoder().encode(array)
     }
 
-    func saveBlacklist(_ array: [UserResponse]) throws {
-        blacklist = try JSONEncoder().encode(array)
+    func saveBlocklist(_ array: [UserResponse]) throws {
+        blocklist = try JSONEncoder().encode(array)
     }
 
-    func updateBlacklist(option: BlacklistOption, user: UserResponse) {
-        var newList = blacklistedUsers
+    func updateBlocklist(option: BlocklistOption, user: UserResponse) {
+        var newList = blocklistedUsers
         switch option {
         case .add:
             newList.append(user)
         case .remove:
             newList.removeAll(where: { $0.id == user.id })
         }
-        try? saveBlacklist(newList)
+        try? saveBlocklist(newList)
     }
 
     func saveUnreadMessagesCount(_ count: Int) {
@@ -186,7 +186,7 @@ final class DefaultsService: ObservableObject {
         userInfo = .init()
         try? saveFriendsIds([])
         try? saveFriendRequests([])
-        try? saveBlacklist([])
+        try? saveBlocklist([])
         saveUnreadMessagesCount(0)
         setUserNeedUpdate(true)
     }
@@ -204,7 +204,9 @@ extension DefaultsService {
 
 private extension DefaultsService {
     enum Key: String {
-        case appTheme, authData, userInfo, friends, friendRequests, blacklist, needUpdateUser, unreadMessagesCount, lastCountriesUpdateDate,
+        case appTheme, authData, userInfo, friends, friendRequests, needUpdateUser, unreadMessagesCount, lastCountriesUpdateDate,
              parksFilter
+        /// rawValue — прежний ключ UserDefaults: кэш черного списка не теряется после обновления
+        case blocklist = "blacklist"
     }
 }

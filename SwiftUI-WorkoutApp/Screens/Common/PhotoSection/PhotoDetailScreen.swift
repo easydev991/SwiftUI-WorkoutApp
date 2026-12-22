@@ -46,7 +46,7 @@ private extension PhotoDetailScreen {
             HStack {
                 Button("Закрыть") { dismiss() }
                 Spacer()
-                trailingButton
+                trailingButtonView
             }
             .tint(.swAccent)
             .padding(.horizontal)
@@ -58,19 +58,19 @@ private extension PhotoDetailScreen {
     }
 
     @ViewBuilder
-    var trailingButton: some View {
+    var trailingButtonView: some View {
         if canDelete {
-            deleteButton
+            deleteButtonView
         } else {
-            reportButton
+            reportButtonView
         }
     }
 
-    var deleteButton: some View {
+    var deleteButtonView: some View {
         Button {
             showDeleteDialog = true
         } label: {
-            Icons.Regular.trash.view
+            Icons.Regular.trash.imageView
         }
         .confirmationDialog(
             DialogOption.delete.title,
@@ -86,11 +86,11 @@ private extension PhotoDetailScreen {
         }
     }
 
-    var reportButton: some View {
+    var reportButtonView: some View {
         Button {
             showReportDialog = true
         } label: {
-            Icons.Regular.exclamation.view
+            Icons.Regular.exclamation.imageView
         }
         .confirmationDialog(
             DialogOption.report.title,

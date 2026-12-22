@@ -27,7 +27,7 @@ struct DialogScreen: View {
             VStack {
                 makeScrollView(with: proxy)
                     .scrollDismissesKeyboard(.interactively)
-                sendMessageBar
+                sendMessageBarView
             }
         }
         .loadingOverlay(if: isLoading)
@@ -40,10 +40,10 @@ struct DialogScreen: View {
         .onDisappear { refreshDialogTask?.cancel() }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                refreshButton
+                refreshButtonView
             }
             ToolbarItem(placement: .topBarTrailing) {
-                anotherUserProfileButton
+                anotherUserProfileButtonView
             }
         }
         .navigationTitle(dialog.anotherUserName ?? "")
@@ -56,19 +56,19 @@ struct DialogScreen: View {
 }
 
 private extension DialogScreen {
-    var refreshButton: some View {
+    var refreshButtonView: some View {
         Button {
             refreshDialogTask = Task {
                 await askForMessages(refresh: true)
             }
         } label: {
-            Icons.Regular.refresh.view
+            Icons.Regular.refresh.imageView
         }
         .tint(.accent)
         .disabled(isLoading)
     }
 
-    var anotherUserProfileButton: some View {
+    var anotherUserProfileButtonView: some View {
         CachedImage(
             url: dialog.anotherUserImageURL,
             mode: .avatarInDialogView,
@@ -105,9 +105,9 @@ private extension DialogScreen {
         }
     }
 
-    var sendMessageBar: some View {
+    var sendMessageBarView: some View {
         HStack(spacing: 10) {
-            newMessageTextField
+            newMessageTextFieldView
                 .focused($isMessageBarFocused)
                 .frame(height: 42)
                 .padding(.horizontal, 8)
@@ -128,7 +128,7 @@ private extension DialogScreen {
         .padding()
     }
 
-    var newMessageTextField: some View {
+    var newMessageTextFieldView: some View {
         TextEditor(text: $newMessage)
             .tint(.swAccent)
             .scrollContentBackground(.hidden)

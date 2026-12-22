@@ -23,7 +23,7 @@ struct SearchUsersScreen: View {
             SectionView(header: "Результаты поиска", mode: .regular) {
                 LazyVStack(spacing: 12) {
                     ForEach(users) { model in
-                        listItem(for: model)
+                        makeListItemView(for: model)
                             .disabled(model.id == defaults.mainUserInfo?.id)
                             .accessibilityIdentifier("UserViewCell")
                     }
@@ -49,7 +49,7 @@ struct SearchUsersScreen: View {
         .sheet(
             item: $messagingModel.recipient,
             onDismiss: { endMessaging() },
-            content: messageSheet
+            content: makeMessageSheetView
         )
         .onDisappear(perform: cancelTasks)
         .navigationTitle("Поиск пользователей")
@@ -69,22 +69,22 @@ extension SearchUsersScreen {
 
 private extension SearchUsersScreen {
     @ViewBuilder
-    func listItem(for model: UserResponse) -> some View {
+    func makeListItemView(for model: UserResponse) -> some View {
         switch mode {
         case .regular:
             NavigationLink(destination: UserDetailsScreen(for: model)) {
-                userRowView(with: model)
+                makeUserRowView(with: model)
             }
         case .chat:
             Button {
                 messagingModel.recipient = model
             } label: {
-                userRowView(with: model)
+                makeUserRowView(with: model)
             }
         }
     }
 
-    func userRowView(with model: UserResponse) -> some View {
+    func makeUserRowView(with model: UserResponse) -> some View {
         UserRowView(
             mode: .regular(
                 .init(
@@ -96,7 +96,7 @@ private extension SearchUsersScreen {
         )
     }
 
-    func messageSheet(for recipient: UserResponse) -> some View {
+    func makeMessageSheetView(for recipient: UserResponse) -> some View {
         SendMessageScreen(
             header: .init(recipient.messageFor),
             text: $messagingModel.message,

@@ -16,25 +16,25 @@ struct MoreScreen: View {
                     settingsSectionView
                     SectionView(header: "О приложении", mode: .regular) {
                         VStack(spacing: 4) {
-                            feedbackButton
-                            rateAppButton
-                            officialSiteButton
-                            developerProfileButton
-                            shareAppButton
+                            feedbackButtonView
+                            rateAppButtonView
+                            officialSiteButtonView
+                            developerProfileButtonView
+                            shareAppButtonView
                             appVersionView
                         }
                     }
                     dividerView
                     SectionView(header: "Другие приложения", mode: .regular) {
                         VStack(spacing: 4) {
-                            sotkaButton
-                            daysCounterButton
+                            sotkaButtonView
+                            daysCounterButtonView
                         }
                     }
                     dividerView
                     SectionView(header: "Поддержать проект", mode: .regular) {
                         VStack(spacing: 4) {
-                            githubButton
+                            githubButtonView
                         }
                     }
                     #if DEBUG
@@ -75,8 +75,8 @@ private extension MoreScreen {
         if !ProcessInfo.processInfo.isiOSAppOnMac {
             SectionView(header: "Настройки", mode: .regular) {
                 VStack(spacing: 0) {
-                    appThemeIconButton
-                    languagePicker
+                    appThemeIconButtonView
+                    languagePickerView
                 }
             }
             dividerView
@@ -90,7 +90,7 @@ private extension MoreScreen {
             .padding(.horizontal, -16)
     }
 
-    var appThemeIconButton: some View {
+    var appThemeIconButtonView: some View {
         NavigationLink(destination: ThemeIconScreen()) {
             ListRowView(
                 leadingContent: .text("Тема и иконка"),
@@ -100,7 +100,7 @@ private extension MoreScreen {
         .accessibilityIdentifier("appThemeAndIconButton")
     }
 
-    var languagePicker: some View {
+    var languagePickerView: some View {
         Button {
             analytics.log(.userAction(action: .selectLanguage))
             showLanguageAlert.toggle()
@@ -120,7 +120,7 @@ private extension MoreScreen {
         }
     }
 
-    var feedbackButton: some View {
+    var feedbackButtonView: some View {
         Button {
             analytics.log(.userAction(action: .sendFeedback(source: .more)))
             FeedbackSender.sendFeedback(
@@ -136,7 +136,7 @@ private extension MoreScreen {
         }
     }
 
-    var rateAppButton: some View {
+    var rateAppButtonView: some View {
         Link(destination: Links.appReview) {
             ListRowView(
                 leadingContent: .text("Оценить приложение"),
@@ -145,7 +145,7 @@ private extension MoreScreen {
         }
     }
 
-    var officialSiteButton: some View {
+    var officialSiteButtonView: some View {
         Link(destination: Links.officialSite) {
             ListRowView(
                 leadingContent: .text("Официальный сайт"),
@@ -161,7 +161,7 @@ private extension MoreScreen {
         )
     }
 
-    var sotkaButton: some View {
+    var sotkaButtonView: some View {
         Link(destination: Links.sotkaStoreLink) {
             ListRowView(
                 leadingContent: .text("SOTKA"),
@@ -170,7 +170,7 @@ private extension MoreScreen {
         }
     }
 
-    var daysCounterButton: some View {
+    var daysCounterButtonView: some View {
         Link(destination: Links.daysCounterStoreLink) {
             ListRowView(
                 leadingContent: .text("Счётчик дней"),
@@ -179,7 +179,7 @@ private extension MoreScreen {
         }
     }
 
-    var developerProfileButton: some View {
+    var developerProfileButtonView: some View {
         Link(destination: Links.developerBlog) {
             ListRowView(
                 leadingContent: .text("Разработчик приложения"),
@@ -188,7 +188,7 @@ private extension MoreScreen {
         }
     }
 
-    var githubButton: some View {
+    var githubButtonView: some View {
         Link(destination: Links.githubLink) {
             ListRowView(
                 leadingContent: .text("GitHub"),
@@ -198,7 +198,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var shareAppButton: some View {
+    var shareAppButtonView: some View {
         if let url = Links.appStoreLink {
             ShareLink(item: url) {
                 ListRowView(

@@ -51,12 +51,12 @@ struct JournalEntriesScreen: View {
             .init(Strings.Alert.deleteJournalEntry),
             isPresented: $showDeleteDialog,
             titleVisibility: .visible
-        ) { deleteEntryButton }
+        ) { deleteEntryButtonView }
         .task { await askForEntries() }
         .refreshable { await askForEntries(refresh: true) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                addEntryButtonIfNeeded
+                addEntryButtonView
             }
         }
         .onDisappear(perform: cancelTasks)
@@ -139,7 +139,7 @@ private extension JournalEntriesScreen {
     }
 
     @ViewBuilder
-    var addEntryButtonIfNeeded: some View {
+    var addEntryButtonView: some View {
         let canCreateEntry = JournalAccess.canCreateEntry(
             journalOwnerId: userId,
             journalCommentAccess: currentJournal.commentAccessType,
@@ -151,7 +151,7 @@ private extension JournalEntriesScreen {
                 analytics.log(.userAction(action: .createJournalEntry))
                 showCreateEntrySheet = true
             } label: {
-                Icons.Regular.plus.view
+                Icons.Regular.plus.imageView
                     .symbolVariant(.circle)
             }
             .tint(.accent)
@@ -232,7 +232,7 @@ private extension JournalEntriesScreen {
         }
     }
 
-    var deleteEntryButton: some View {
+    var deleteEntryButtonView: some View {
         Button(role: .destructive) {
             analytics.log(.userAction(action: .deleteJournalEntry))
             guard let entryId = entryIdToDelete, !SWAlert.shared.presentNoConnection(isNetworkConnected),

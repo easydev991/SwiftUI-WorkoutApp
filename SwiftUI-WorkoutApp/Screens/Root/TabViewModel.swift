@@ -39,32 +39,32 @@ extension TabViewModel {
         }
 
         @ViewBuilder
-        private var icon: some View {
+        private var iconView: some View {
             switch self {
             case .map:
                 Image.parkTabIcon
             case .events:
-                Icons.Tabbar.events.view
+                Icons.Tabbar.events.imageView
             case .messages:
-                Icons.Tabbar.messages.view
+                Icons.Tabbar.messages.imageView
             case .profile:
-                Icons.Tabbar.profile.view
+                Icons.Tabbar.profile.imageView
             case .more:
-                Icons.Tabbar.settings.view
+                Icons.Tabbar.settings.imageView
             }
         }
 
-        var tabItemLabel: some View {
+        var tabItemLabelView: some View {
             Label(
                 title: { Text(title) },
-                icon: { icon }
+                icon: { iconView }
             )
             .environment(\.symbolVariants, .none)
             .accessibilityIdentifier(accessibilityId)
         }
 
         @MainActor @ViewBuilder
-        var screen: some View {
+        var screenView: some View {
             switch self {
             case .map:
                 ParksMapScreen()

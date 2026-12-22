@@ -19,16 +19,16 @@ struct ChangePasswordScreen: View {
     var body: some View {
         VStack(spacing: 22) {
             SectionView(headerWithPadding: "Текущий пароль", mode: .regular) {
-                passwordField
+                passwordFieldView
             }
             SectionView(headerWithPadding: "Новый пароль", mode: .regular) {
-                newPasswordField
+                newPasswordFieldView
             }
             SectionView(headerWithPadding: "Подтверждение пароля", mode: .regular) {
-                newRepeatedField
+                newRepeatedFieldView
             }
             Spacer()
-            changePasswordButton
+            changePasswordButtonView
         }
         .padding()
         .loadingOverlay(if: isLoading)
@@ -85,7 +85,7 @@ private extension ChangePasswordScreen {
         model.isReady && !isChangeSuccessful
     }
 
-    var passwordField: some View {
+    var passwordFieldView: some View {
         SWTextField(
             placeholder: "Введите пароль",
             text: $model.current,
@@ -100,7 +100,7 @@ private extension ChangePasswordScreen {
         }
     }
 
-    var newPasswordField: some View {
+    var newPasswordFieldView: some View {
         SWTextField(
             placeholder: "Введите новый пароль",
             text: $model.new.text,
@@ -113,7 +113,7 @@ private extension ChangePasswordScreen {
         .focused($focus, equals: .new)
     }
 
-    var newRepeatedField: some View {
+    var newRepeatedFieldView: some View {
         let errorMessage = model.newRepeated.check(with: model.new.text)
         return SWTextField(
             placeholder: "Новый пароль ещё раз",
@@ -125,7 +125,7 @@ private extension ChangePasswordScreen {
         .focused($focus, equals: .newRepeated)
     }
 
-    var changePasswordButton: some View {
+    var changePasswordButtonView: some View {
         Button("Сохранить изменения", action: changePasswordAction)
             .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
             .disabled(!canChangePassword)

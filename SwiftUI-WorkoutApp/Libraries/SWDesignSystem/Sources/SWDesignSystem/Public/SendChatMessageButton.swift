@@ -15,7 +15,7 @@ public struct SendChatMessageButton: View {
                 .fill(isEnabled ? Color.swAccent : Color.swDisabledButton)
                 .frame(width: 39, height: 39)
                 .overlay {
-                    Icons.Regular.arrowUp.view
+                    Icons.Regular.arrowUp.imageView
                         .foregroundStyle(Color.swBackground)
                 }
         }

@@ -13,7 +13,6 @@
 --trailingCommas never
 
 --funcattributes prev-line
---typeattributes prev-line
 --varattributes preserve
 
 --maxwidth 140

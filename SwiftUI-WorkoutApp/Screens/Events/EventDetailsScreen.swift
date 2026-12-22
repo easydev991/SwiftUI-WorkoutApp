@@ -25,9 +25,9 @@ struct EventDetailsScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                headerAndMapSection
+                headerAndMapSectionView
                 if defaults.isAuthorized {
-                    participantsSection
+                    participantsSectionView
                 }
                 if event.hasPhotos {
                     PhotoSectionView(
@@ -38,17 +38,17 @@ struct EventDetailsScreen: View {
                     )
                 }
                 if event.hasDescription {
-                    descriptionSection
+                    descriptionSectionView
                 }
-                authorSection
-                commentsSection
+                authorSectionView
+                commentsSectionView
             }
             .padding(.top, 8)
             .padding([.horizontal, .bottom])
         }
         .loadingOverlay(if: isLoading)
         .background(Color.swBackground)
-        .sheet(item: $sheetItem, content: makeSheetContent)
+        .sheet(item: $sheetItem, content: makeSheetContentView)
         .task { await askForInfo() }
         .refreshable { await askForInfo(refresh: true) }
         .onDisappear(perform: cancelTasks)
@@ -59,9 +59,9 @@ struct EventDetailsScreen: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Group {
                     if isEventAuthor {
-                        toolbarMenuButton
+                        toolbarMenuButtonView
                     }
-                    shareButton
+                    shareButtonView
                 }
                 .tint(.accent)
             }
@@ -97,14 +97,14 @@ private extension EventDetailsScreen {
 }
 
 private extension EventDetailsScreen {
-    var toolbarMenuButton: some View {
+    var toolbarMenuButtonView: some View {
         Menu {
             Group {
-                editEventButton
-                deleteButton
+                editEventButtonView
+                deleteButtonView
             }
         } label: {
-            Icons.Regular.ellipsis.view
+            Icons.Regular.ellipsis.imageView
                 .symbolVariant(.circle)
         }
         .confirmationDialog(
@@ -137,7 +137,7 @@ private extension EventDetailsScreen {
         .opacity(isLoading ? 0 : 1)
     }
 
-    var headerAndMapSection: some View {
+    var headerAndMapSectionView: some View {
         let shortAddress = SWAddress(event.countryId, event.cityId)?.address ?? ""
         return VStack(spacing: 0) {
             Group {
@@ -174,13 +174,13 @@ private extension EventDetailsScreen {
                 appleMapsURL: event.park.appleMapsURL
             )
             if event.isCurrent == true {
-                addToCalendarButton
+                addToCalendarButtonView
             }
         }
         .insideCardBackground()
     }
 
-    var addToCalendarButton: some View {
+    var addToCalendarButtonView: some View {
         Button("Добавить в календарь") {
             Task {
                 do {
@@ -209,7 +209,7 @@ private extension EventDetailsScreen {
         }
     }
 
-    var descriptionSection: some View {
+    var descriptionSectionView: some View {
         SectionView(headerWithPadding: "Описание", mode: .card(padding: 12)) {
             Text(.init(event.formattedDescription))
                 .foregroundStyle(Color.swMainText)
@@ -220,7 +220,7 @@ private extension EventDetailsScreen {
         }
     }
 
-    var participantsSection: some View {
+    var participantsSectionView: some View {
         Group {
             if event.hasParticipants {
                 NavigationLink(value: NavigationDestination.eventParticipants(event.participants)) {
@@ -283,7 +283,7 @@ private extension EventDetailsScreen {
     }
 
     @ViewBuilder
-    var authorSection: some View {
+    var authorSectionView: some View {
         if let user = event.author {
             SectionView(headerWithPadding: "Организатор", mode: .regular) {
                 NavigationLink(value: NavigationDestination.eventAuthor(user)) {
@@ -302,7 +302,7 @@ private extension EventDetailsScreen {
         }
     }
 
-    var commentsSection: some View {
+    var commentsSectionView: some View {
         CommentsView(
             mainUserId: defaults.mainUserInfo?.id,
             items: event.comments,
@@ -313,13 +313,13 @@ private extension EventDetailsScreen {
         )
     }
 
-    var deleteButton: some View {
+    var deleteButtonView: some View {
         Button(role: .destructive, action: { showDeleteDialog = true }, label: {
             Label("Удалить", systemImage: Icons.Regular.trash.rawValue)
         })
     }
 
-    var editEventButton: some View {
+    var editEventButtonView: some View {
         NavigationLink(value: NavigationDestination.editEvent(event)) {
             Label("Изменить", systemImage: Icons.Regular.pencil.rawValue)
         }
@@ -338,7 +338,7 @@ private extension EventDetailsScreen {
     }
 
     @ViewBuilder
-    var shareButton: some View {
+    var shareButtonView: some View {
         if let url = event.shareLinkURL {
             ShareLink(
                 item: url,
@@ -349,7 +349,7 @@ private extension EventDetailsScreen {
     }
 
     @ViewBuilder
-    func makeSheetContent(for item: SheetItem) -> some View {
+    func makeSheetContentView(for item: SheetItem) -> some View {
         switch item {
         case let .editComment(comment):
             TextEntryScreen(

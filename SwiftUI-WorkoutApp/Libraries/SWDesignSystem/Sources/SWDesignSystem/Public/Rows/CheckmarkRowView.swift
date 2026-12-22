@@ -16,7 +16,7 @@ public struct TextWithCheckmarkRowView: View {
                 .foregroundStyle(Color.swMainText)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if isChecked {
-                Icons.Regular.checkmark.view
+                Icons.Regular.checkmark.imageView
                     .foregroundStyle(Color.swAccent)
             }
         }

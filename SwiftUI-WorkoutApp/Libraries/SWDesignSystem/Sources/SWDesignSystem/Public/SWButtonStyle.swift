@@ -28,7 +28,7 @@ public struct SWButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: size.hStackSpacing) {
-            leadingIconIfNeeded
+            leadingIconView
             configuration.label
                 .lineLimit(1)
                 .font(.headline)
@@ -47,7 +47,7 @@ public struct SWButtonStyle: ButtonStyle {
     }
 
     @ViewBuilder
-    private var leadingIconIfNeeded: some View {
+    private var leadingIconView: some View {
         if let icon {
             Image(systemName: icon.rawValue)
                 .resizable()

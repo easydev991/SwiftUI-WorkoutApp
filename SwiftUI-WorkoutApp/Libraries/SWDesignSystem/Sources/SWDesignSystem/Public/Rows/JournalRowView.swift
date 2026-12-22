@@ -11,14 +11,14 @@ public struct JournalRowView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 12) {
-                leadingImage
+                leadingImageView
                 VStack(alignment: .leading, spacing: 4) {
                     titleView
                     dateTextView
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                menuButtonIfNeeded
+                menuButtonView
             }
             bodyTextView
         }
@@ -108,7 +108,7 @@ public extension JournalRowView {
 }
 
 private extension JournalRowView {
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(url: model.avatarURL, mode: .journalAvatar)
     }
 
@@ -135,7 +135,7 @@ private extension JournalRowView {
     }
 
     @ViewBuilder
-    var menuButtonIfNeeded: some View {
+    var menuButtonView: some View {
         if !model.menuOptions.isEmpty {
             Menu {
                 ForEach(model.menuOptions) { model in

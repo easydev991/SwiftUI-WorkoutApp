@@ -4,7 +4,7 @@ import SwiftUI
 struct NoConnectionView: View {
     var body: some View {
         VStack(spacing: 16) {
-            Icons.Regular.noSignal.imageView
+            Image(systemName: Icons.Regular.noSignal.rawValue)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 50, height: 50)

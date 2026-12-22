@@ -13,3 +13,15 @@ fastlane/README.md
 # Временные файлы
 **/tmp/**/*.md
 **/temp/**/*.md
+
+# Навыки openspec поставляются CLI и перезаписываются `openspec update`
+.agents/skills/openspec-*/
+
+# Содержимое .opencode игнорируется его собственным .opencode/.gitignore (вендорские node_modules и lock-файлы)
+.opencode/
+
+# Вендорские заметки serena
+.serena/
+
+# План-файлы и артефакты workflow-прогонов, мутируют вне git
+.zcode/

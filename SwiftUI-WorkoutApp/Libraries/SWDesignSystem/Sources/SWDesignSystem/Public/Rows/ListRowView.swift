@@ -25,7 +25,7 @@ public struct ListRowView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 16) {
-                leadingContent.view
+                leadingContent.contentView
                     .frame(maxWidth: .infinity, alignment: .leading)
                 trailingContent.makeView(isEnabled: isEnabled)
                     .animation(.default, value: isEnabled)
@@ -49,7 +49,7 @@ public extension ListRowView {
         case iconWithText(Icons.Regular, String)
 
         @ViewBuilder
-        var view: some View {
+        var contentView: some View {
             switch self {
             case let .text(text):
                 makeTextView(with: .init(text))

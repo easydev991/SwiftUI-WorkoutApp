@@ -74,18 +74,16 @@ extension MockSWClient: FriendsClient {
         try await friendsClient.friendAction(userId: userId, option: option)
     }
 
-    // swiftlint:disable:next inclusive_language
-    func blacklistAction(user: UserResponse, option: BlacklistOption) async throws {
-        try await friendsClient.blacklistAction(user: user, option: option)
+    func blocklistAction(user: UserResponse, option: BlocklistOption) async throws {
+        try await friendsClient.blocklistAction(user: user, option: option)
     }
 
     func findUsers(with name: String) async throws -> [UserResponse] {
         try await friendsClient.findUsers(with: name)
     }
 
-    // swiftlint:disable:next inclusive_language
-    func getBlacklist() async throws -> [UserResponse] {
-        try await friendsClient.getBlacklist()
+    func getBlocklist() async throws -> [UserResponse] {
+        try await friendsClient.getBlocklist()
     }
 }
 

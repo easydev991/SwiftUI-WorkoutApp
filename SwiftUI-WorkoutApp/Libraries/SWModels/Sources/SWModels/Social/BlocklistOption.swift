@@ -1,11 +1,11 @@
 import Foundation
 
-public enum BlacklistOption: Sendable {
+public enum BlocklistOption: Sendable {
     case add
     case remove
 }
 
-public extension BlacklistOption {
+public extension BlocklistOption {
     var title: String {
         switch self {
         case .add: String(localized: .blacklistOptionBlockTitle)

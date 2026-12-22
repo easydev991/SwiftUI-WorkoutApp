@@ -24,7 +24,7 @@
 
 ## 3. Интеграция и DI
 
-- `AnalyticsService` создается в `SwiftUI_WorkoutAppApp`.
+- `AnalyticsService` создается в `SwiftUIWorkoutAppApp`.
 - Сервис прокидывается через `Environment` (`\.analyticsService`) для экранов.
 - В `View` используется `@Environment(\.analyticsService)`.
 - Для экранов используется `View.trackScreen(...)`.
@@ -58,7 +58,7 @@
   - auth/profile;
   - parks/events;
   - messages/journals.
-- Для service/view-model слоя без `Environment` DI закрыт через `init(analytics:)` и единый `analyticsService` из `SwiftUI_WorkoutAppApp`.
+- Для service/view-model слоя без `Environment` DI закрыт через `init(analytics:)` и единый `analyticsService` из `SwiftUIWorkoutAppApp`.
 
 ## 7. Проверка перед релизом
 
@@ -81,6 +81,6 @@
 - `SwiftUI-WorkoutApp/Services/Analytics/AnalyticsProvider.swift`
 - `SwiftUI-WorkoutApp/Services/Analytics/AnalyticsService.swift`
 - `SwiftUI-WorkoutApp/Services/Analytics/FirebaseAnalyticsProvider.swift`
-- `SwiftUI-WorkoutApp/EnvironmentKeys/AnalyticsServiceEnvironmentKey.swift`
+- `SwiftUI-WorkoutApp/EnvironmentKeys/EnvironmentValues+AnalyticsService.swift`
 - `SwiftUI-WorkoutApp/Extensions/View+Analytics.swift`
-- `SwiftUI-WorkoutApp/SwiftUI_WorkoutAppApp.swift`
+- `SwiftUI-WorkoutApp/SwiftUIWorkoutAppApp.swift`

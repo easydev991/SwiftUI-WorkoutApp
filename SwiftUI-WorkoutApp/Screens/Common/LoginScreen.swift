@@ -21,13 +21,13 @@ struct LoginScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 12) {
-                loginField
-                passwordField
+                loginFieldView
+                passwordFieldView
             }
             Spacer()
             VStack(spacing: 12) {
-                loginButton
-                forgotPasswordButton
+                loginButtonView
+                forgotPasswordButtonView
             }
         }
         .padding(.top, 22)
@@ -54,7 +54,7 @@ private extension LoginScreen {
         credentials.canLogIn(isError: isError)
     }
 
-    var loginField: some View {
+    var loginFieldView: some View {
         SWTextField(
             placeholder: "Логин или email",
             text: $credentials.login,
@@ -70,7 +70,7 @@ private extension LoginScreen {
         .accessibilityIdentifier("loginField")
     }
 
-    var passwordField: some View {
+    var passwordFieldView: some View {
         SWTextField(
             placeholder: "Пароль",
             text: $credentials.password,
@@ -83,14 +83,14 @@ private extension LoginScreen {
         .accessibilityIdentifier("passwordField")
     }
 
-    var loginButton: some View {
+    var loginButtonView: some View {
         Button("Войти", action: loginAction)
             .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
             .disabled(!canLogIn)
             .accessibilityIdentifier("loginButton")
     }
 
-    var forgotPasswordButton: some View {
+    var forgotPasswordButtonView: some View {
         Button("Восстановить пароль", action: forgotPasswordAction)
             .tint(.swMainText)
     }
@@ -115,7 +115,7 @@ private extension LoginScreen {
                 let result = try await client.getSocialUpdates(userId: userId)
                 try defaults.saveFriendsIds(result.friends.map(\.id))
                 try defaults.saveFriendRequests(result.friendRequests)
-                try defaults.saveBlacklist(result.blacklist)
+                try defaults.saveBlocklist(result.blacklist)
                 try defaults.saveUserInfo(result.user)
             } catch ClientError.noConnection {
                 analytics.log(.appError(kind: .loginFailed, error: ClientError.noConnection))

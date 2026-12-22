@@ -38,7 +38,7 @@ extension SWClient: ProfileClient {
         async let friendsForUser = getFriendsForUser(id: userId)
         async let friendRequests = getFriendRequests()
         // swiftlint:disable:next inclusive_language
-        async let blacklist = getBlacklist()
+        async let blacklist = getBlocklist()
         return try await SocialUpdates(
             user: user,
             friends: friendsForUser,

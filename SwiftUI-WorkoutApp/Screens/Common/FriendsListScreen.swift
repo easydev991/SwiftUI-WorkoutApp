@@ -24,7 +24,7 @@ struct FriendsListScreen: View {
         .sheet(
             item: $messagingModel.recipient,
             onDismiss: { endMessaging() },
-            content: messageSheet
+            content: makeMessageSheetView
         )
         .loadingOverlay(if: currentState.isLoading)
         .background(Color.swBackground)
@@ -88,7 +88,7 @@ private extension FriendsListScreen {
         case let .ready(friends):
             LazyVStack(spacing: 12) {
                 ForEach(friends) { user in
-                    listItem(for: user)
+                    makeListItemView(for: user)
                         .disabled(user.id == defaults.mainUserInfo?.id)
                 }
             }
@@ -100,25 +100,25 @@ private extension FriendsListScreen {
     }
 
     @ViewBuilder
-    func listItem(for model: UserResponse) -> some View {
+    func makeListItemView(for model: UserResponse) -> some View {
         switch mode {
         case .chat:
             Button {
                 messagingModel.recipient = model
             } label: {
-                userRowView(with: model)
+                makeUserRowView(with: model)
             }
         case .user:
             NavigationLink {
                 UserDetailsScreen(for: model)
                     .navigationBarTitleDisplayMode(.inline)
             } label: {
-                userRowView(with: model)
+                makeUserRowView(with: model)
             }
         }
     }
 
-    func userRowView(with model: UserResponse) -> some View {
+    func makeUserRowView(with model: UserResponse) -> some View {
         UserRowView(
             mode: .regular(
                 .init(
@@ -130,7 +130,7 @@ private extension FriendsListScreen {
         )
     }
 
-    func messageSheet(for recipient: UserResponse) -> some View {
+    func makeMessageSheetView(for recipient: UserResponse) -> some View {
         SendMessageScreen(
             header: .init(recipient.messageFor),
             text: $messagingModel.message,

@@ -15,7 +15,7 @@ public enum Icons {
         case profile = "person"
         case settings = "gearshape"
 
-        public var view: some View {
+        public var imageView: some View {
             Image(systemName: rawValue)
         }
     }
@@ -51,11 +51,7 @@ public enum Icons {
         case calendar
         case chevron = "chevron.forward"
 
-        public var view: some View {
-            Image(systemName: rawValue)
-        }
-
-        public var imageView: Image {
+        public var imageView: some View {
             Image(systemName: rawValue)
         }
     }
@@ -68,7 +64,7 @@ public enum Icons {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(Icons.Tabbar.allCases, id: \.rawValue) { icon in
                     HStack(spacing: 16) {
-                        icon.view
+                        icon.imageView
                         Text(icon.rawValue)
                     }
                 }
@@ -78,7 +74,7 @@ public enum Icons {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(Icons.Regular.allCases, id: \.rawValue) { icon in
                     HStack(spacing: 16) {
-                        icon.view
+                        icon.imageView
                         Text(icon.rawValue)
                     }
                 }

@@ -17,7 +17,7 @@
 
 - `SwiftUI-WorkoutApp/Services/ReviewService.swift`
 - `SwiftUI-WorkoutApp/Extensions/View+reviewRequest.swift`
-- `SwiftUI-WorkoutApp/SwiftUI_WorkoutAppApp.swift`
+- `SwiftUI-WorkoutApp/SwiftUIWorkoutAppApp.swift`
 - `SwiftUI-WorkoutApp/Screens/Root/RootScreen.swift`
 
 ### ReviewService
@@ -80,7 +80,7 @@ Milestone для фильтра:
 
 ## Интеграция в приложение
 
-- В `SwiftUI_WorkoutAppApp.swift` создан и прокинут `@StateObject reviewService` через `.environmentObject(...)`.
+- В `SwiftUIWorkoutAppApp.swift` создан и прокинут `@StateObject reviewService` через `.environmentObject(...)`.
 - В `RootScreen.swift` подключён `.reviewRequestHandling()`.
 
 Это гарантирует единый обработчик review на уровне корневого дерева приложения.

@@ -18,11 +18,11 @@ struct ModernPickedImagesGrid: View {
     var body: some View {
         SectionView(header: .init(header), mode: .regular) {
             VStack(alignment: .leading, spacing: 12) {
-                ImagePickerViews.makeSubtitleView(
+                makeSubtitleView(
                     selectionLimit: selectionLimit,
                     isEmpty: images.isEmpty
                 )
-                ImagePickerViews.makeGridView(
+                makeGridView(
                     items: imagesArray,
                     action: { index, option in
                         switch option {
@@ -59,7 +59,53 @@ struct ModernPickedImagesGrid: View {
 
 private extension ModernPickedImagesGrid {
     var header: String {
-        ImagePickerViews.makeHeaderString(for: images.count)
+        String.localizedStringWithFormat(
+            NSLocalizedString("photoSectionHeader", comment: ""),
+            images.count
+        )
+    }
+
+    @ViewBuilder @MainActor
+    func makeSubtitleView(selectionLimit: Int, isEmpty: Bool) -> some View {
+        let subtitle = if selectionLimit > 0 {
+            if isEmpty {
+                String(format: NSLocalizedString("Добавьте фото, максимум %lld", comment: ""), selectionLimit)
+            } else {
+                String(format: NSLocalizedString("Можно добавить ещё %lld", comment: ""), selectionLimit)
+            }
+        } else {
+            NSLocalizedString("Добавлено максимальное количество фотографий", comment: "")
+        }
+        Text(subtitle)
+            .font(.subheadline)
+            .foregroundStyle(Color.swMainText)
+            .multilineTextAlignment(.leading)
+    }
+
+    @MainActor
+    func makeGridView(
+        items: [PickedImageView.Model],
+        action: @escaping (_ index: Int, _ action: PickedImageView.Action) -> Void
+    ) -> some View {
+        LazyVGrid(
+            columns: .init(
+                repeating: .init(.flexible(minimum: 50), spacing: 11),
+                count: 3
+            ),
+            spacing: 12
+        ) {
+            ForEach(Array(zip(items.indices, items)), id: \.0) { index, model in
+                GeometryReader { geo in
+                    PickedImageView(
+                        model: model,
+                        height: geo.size.width,
+                        action: { action(index, $0) }
+                    )
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .cornerRadius(8)
+            }
+        }
     }
 
     func loadImages(from selectedItems: [PhotosPickerItem]) async throws -> [UIImage] {

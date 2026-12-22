@@ -128,7 +128,7 @@ struct LoggerScreen: View {
                     Button {
                         showFilter = true
                     } label: {
-                        Icons.Regular.filter.view
+                        Icons.Regular.filter.imageView
                             .symbolVariant(isFilterOn ? .fill : .none)
                     }
                     .tint(.accent)

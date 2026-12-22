@@ -34,7 +34,7 @@ public protocol FriendsClient: Sendable {
     /// - Parameters:
     ///   - user: Пользователь, к которому применяется действие
     ///   - option: вид действия - добавить/убрать из черного списка
-    func blacklistAction(user: UserResponse, option: BlacklistOption) async throws
+    func blocklistAction(user: UserResponse, option: BlocklistOption) async throws
 
     /// Ищет пользователей, чей логин содержит указанный текст
     /// - Parameter name: текст для поиска
@@ -43,7 +43,7 @@ public protocol FriendsClient: Sendable {
 
     /// Загружает черный список пользователей
     /// - Returns: Список пользователей в черном списке
-    func getBlacklist() async throws -> [UserResponse]
+    func getBlocklist() async throws -> [UserResponse]
 }
 
 extension SWClient: FriendsClient {
@@ -57,8 +57,8 @@ extension SWClient: FriendsClient {
         return try await makeResult(for: endpoint)
     }
 
-    public func getBlacklist() async throws -> [UserResponse] {
-        let endpoint = Endpoint.getBlacklist
+    public func getBlocklist() async throws -> [UserResponse] {
+        let endpoint = Endpoint.getBlocklist
         return try await makeResult(for: endpoint)
     }
 
@@ -76,10 +76,10 @@ extension SWClient: FriendsClient {
         try await makeStatus(for: endpoint)
     }
 
-    public func blacklistAction(user: UserResponse, option: BlacklistOption) async throws {
+    public func blocklistAction(user: UserResponse, option: BlocklistOption) async throws {
         let endpoint: Endpoint = option == .add
-            ? .addToBlacklist(user.id)
-            : .deleteFromBlacklist(user.id)
+            ? .addToBlocklist(user.id)
+            : .deleteFromBlocklist(user.id)
         try await makeStatus(for: endpoint)
     }
 

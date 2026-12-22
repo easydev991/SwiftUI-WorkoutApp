@@ -9,8 +9,8 @@ struct RootScreen: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             ForEach(TabViewModel.Tab.allCases, id: \.rawValue) { tab in
-                tab.screen
-                    .tabItem { tab.tabItemLabel }
+                tab.screenView
+                    .tabItem { tab.tabItemLabelView }
                     .tag(tab)
                     .badge(makeBadgeCount(for: tab))
             }

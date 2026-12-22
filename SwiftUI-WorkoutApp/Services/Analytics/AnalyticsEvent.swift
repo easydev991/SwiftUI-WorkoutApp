@@ -30,7 +30,7 @@ extension AnalyticsEvent {
         case editProfile = "edit_profile"
         case changePassword = "change_password"
         case searchUsers = "search_users"
-        case blackList = "black_list"
+        case blockList = "black_list"
         case journalsList = "journals_list"
         case journalEntries = "journal_entries"
         case journalSettings = "journal_settings"

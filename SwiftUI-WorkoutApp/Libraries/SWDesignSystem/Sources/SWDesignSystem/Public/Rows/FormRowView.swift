@@ -50,14 +50,14 @@ public extension FormRowView {
                     .tint(.swAccent)
             case let .textWithChevron(text):
                 HStack(spacing: 12) {
-                    trailingTextView(text)
+                    makeTrailingTextView(text)
                     if isEnabled {
                         ChevronView()
                     }
                 }
             case let .textWithBadgeAndChevron(text, badgeValue):
                 HStack(spacing: 12) {
-                    trailingTextView(text)
+                    makeTrailingTextView(text)
                     BadgeView(value: badgeValue)
                     if isEnabled {
                         ChevronView()
@@ -66,7 +66,7 @@ public extension FormRowView {
             }
         }
 
-        private func trailingTextView(_ text: String) -> some View {
+        private func makeTrailingTextView(_ text: String) -> some View {
             Text(text)
                 .font(.subheadline)
                 .foregroundStyle(Color.swSmallElements)

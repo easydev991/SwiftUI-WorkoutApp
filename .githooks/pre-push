@@ -1,20 +1,59 @@
 #!/bin/sh
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
+# Строгий линт Swift-кода перед push
+if ! command -v swiftlint >/dev/null 2>&1; then
+  echo "Ошибка: swiftlint не найден. Запусти make setup (brew install swiftlint)." >&2
+  exit 1
+fi
+echo "Строгий линт Swift-кода..."
+if ! swiftlint lint --strict --quiet; then
+  echo "Ошибка: swiftlint --strict нашёл нарушения. Исправь их и закоммить снова." >&2
+  exit 1
+fi
+echo "Строгий линт в порядке."
+
 # Проверка форматирования Swift-кода перед push
-if command -v swiftformat >/dev/null 2>&1; then
-  echo "Проверка форматирования Swift-кода..."
-  if ! swiftformat --lint .; then
-    echo "Ошибка: Код не отформатирован. Запустите 'make format' для исправления."
+if ! command -v swiftformat >/dev/null 2>&1; then
+  echo "Ошибка: swiftformat не найден. Запусти make setup (brew install swiftformat)." >&2
+  exit 1
+fi
+echo "Проверка форматирования Swift-кода..."
+if ! swiftformat --lint .; then
+  echo "Ошибка: Код не отформатирован. Запустите 'make format' для исправления." >&2
+  exit 1
+fi
+echo "Форматирование Swift-кода в порядке."
+
+# Проверка Markdown-файлов перед push
+if ! command -v markdownlint >/dev/null 2>&1; then
+  echo "Ошибка: markdownlint не найден. Запусти make setup (npm install -g markdownlint-cli)." >&2
+  exit 1
+fi
+echo "Проверка Markdown-файлов..."
+if ! markdownlint --dot "**/*.md"; then
+  echo "Ошибка: markdownlint нашёл нарушения. Запустите 'make format' для исправления." >&2
+  exit 1
+fi
+echo "Markdown-файлы в порядке."
+
+# Быстрая проверка стандартов Swift (my-tools, repo-wide, без сборки) — та же
+# команда, что в Stop/opencode-слоях. Guard command -v: без my-tools —
+# предупреждение в stderr, push не блокируется; деградация касается только
+# команды my-tools, прямые гейты выше — ошибки, не пропуски.
+if command -v check-swift-standards-for-petprojects >/dev/null 2>&1; then
+  echo "Проверка стандартов Swift (my-tools)..."
+  if ! check-swift-standards-for-petprojects --repo .; then
+    echo "Ошибка: check-swift-standards-for-petprojects нашёл нарушения стандартов. Исправь их и запушь снова." >&2
     exit 1
   fi
-  echo "Форматирование Swift-кода в порядке."
+  echo "Стандарты Swift в порядке."
 else
-  echo "Предупреждение: swiftformat не найден. Установите его с помощью 'brew install swiftformat'."
+  echo "Предупреждение: check-swift-standards-for-petprojects не найден. Установи my-tools (install.sh) — проверка стандартов пропущена." >&2
 fi
 
 # Тесты python-скриптов хуков (быстрые, <1 c)
 if ! make test_scripts; then
-  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей."
+  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей." >&2
   exit 1
 fi

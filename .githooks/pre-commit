@@ -4,19 +4,64 @@ if [ -x ".githooks/pre-commit-readme-versions" ]; then
   .githooks/pre-commit-readme-versions || exit 1
 fi
 
+# Список застейдженных *.swift общий для гейтов swiftlint и swiftformat ниже.
+staged_swift=$(git diff --cached --name-only --diff-filter=ACMR -- '*.swift')
+
 # Гейт swiftlint по застейдженным *.swift: нарушения в нетронутых файлах не
 # блокируют коммит, новый код остаётся чистым. --force-exclude применяет
 # excluded из .swiftlint.yml к явно переданным файлам; --strict делает
 # warnings фатальными. Нарушения правит агент в момент коммита.
-staged_swift=$(git diff --cached --name-only --diff-filter=ACMR -- '*.swift')
 if [ -n "$staged_swift" ]; then
   if ! command -v swiftlint >/dev/null 2>&1; then
-    echo "Предупреждение: swiftlint не найден, проверка пропущена (brew install swiftlint)." >&2
+    echo "Ошибка: swiftlint не найден. Запусти make setup (brew install swiftlint)." >&2
+    exit 1
   else
     if ! git diff --cached --name-only --diff-filter=ACMR -z -- '*.swift' | xargs -0 swiftlint lint --strict --force-exclude --quiet; then
       echo "Ошибка: swiftlint нашёл нарушения в застейдженных файлах." >&2
       echo "Исправь их (swiftlint --fix <файлы> или вручную) и закоммить снова." >&2
       exit 1
     fi
+  fi
+fi
+
+# Гейт стандартов Swift (my-tools): один первичный тип на файл, view-фрагменты
+# в private extension, размещение. Guard command -v: без my-tools —
+# предупреждение в stderr, коммит не блокируется (публичные клоны).
+if [ -n "$staged_swift" ]; then
+  if ! command -v check-swift-standards-for-petprojects >/dev/null 2>&1; then
+    echo "Предупреждение: check-swift-standards-for-petprojects не найден. Установи my-tools (install.sh) — проверка стандартов пропущена." >&2
+  else
+    if ! git diff --cached --name-only --diff-filter=ACMR -z -- '*.swift' | xargs -0 check-swift-standards-for-petprojects --files; then
+      echo "Ошибка: check-swift-standards-for-petprojects нашёл нарушения стандартов в застейдженных файлах." >&2
+      echo "Исправь их и закоммить снова." >&2
+      exit 1
+    fi
+  fi
+fi
+
+# Гейт swiftformat --lint по застейдженным *.swift: коммит отклоняется, если
+# код не отформатирован. Отсутствие инструмента — ошибка, не пропуск.
+if [ -n "$staged_swift" ]; then
+  if ! command -v swiftformat >/dev/null 2>&1; then
+    echo "Ошибка: swiftformat не найден. Запусти make setup (brew install swiftformat)." >&2
+    exit 1
+  fi
+  if ! git diff --cached --name-only --diff-filter=ACMR -z -- '*.swift' | xargs -0 swiftformat --lint --quiet; then
+    echo "Ошибка: код не отформатирован. Запусти 'make format' и закоммить снова." >&2
+    exit 1
+  fi
+fi
+
+# Гейт markdownlint по застейдженным *.md. Отсутствие инструмента — ошибка.
+staged_md=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+if [ -n "$staged_md" ]; then
+  if ! command -v markdownlint >/dev/null 2>&1; then
+    echo "Ошибка: markdownlint не найден. Запусти make setup (npm install -g markdownlint-cli)." >&2
+    exit 1
+  fi
+  if ! git diff --cached --name-only --diff-filter=ACMR -z -- '*.md' | xargs -0 markdownlint --dot; then
+    echo "Ошибка: markdownlint нашёл нарушения в застейдженных файлах." >&2
+    echo "Исправь их ('make format' или вручную) и закоммить снова." >&2
+    exit 1
   fi
 fi

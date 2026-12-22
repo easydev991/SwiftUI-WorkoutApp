@@ -13,9 +13,9 @@ extension ParksMapScreen {
                 if model.showNoParksFound {
                     VStack(spacing: 12) {
                         titleView
-                        openCitiesButton
+                        openCitiesButtonView
                         if model.isFilterEdited {
-                            openFilterButton
+                            openFilterButtonView
                         }
                     }
                     .insideCardBackground()
@@ -36,7 +36,7 @@ private extension ParksMapScreen.NoParksFoundView {
             .padding(.bottom, 8)
     }
 
-    var openCitiesButton: some View {
+    var openCitiesButtonView: some View {
         Button("Выбрать другой город", action: openCities)
             .buttonStyle(
                 SWButtonStyle(
@@ -46,7 +46,7 @@ private extension ParksMapScreen.NoParksFoundView {
             )
     }
 
-    var openFilterButton: some View {
+    var openFilterButtonView: some View {
         Button("Изменить фильтры", action: openFilter)
             .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
     }

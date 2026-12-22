@@ -2,15 +2,28 @@ import Foundation
 import Testing
 @testable import WorkoutApp
 
-private final class AnalyticsProviderSpy: AnalyticsProvider {
-    private(set) var loggedEvents: [AnalyticsEvent] = []
-
-    func log(event: AnalyticsEvent) {
-        loggedEvents.append(event)
-    }
-}
-
 struct AnalyticsServiceTests {
+    /// Шпион, запоминающий залогированные события
+    private final class AnalyticsProviderSpy: AnalyticsProvider {
+        private(set) var loggedEvents: [AnalyticsEvent] = []
+
+        func log(event: AnalyticsEvent) {
+            loggedEvents.append(event)
+        }
+    }
+
+    /// Имя события для ассертов
+    private func actionName(of event: AnalyticsEvent) -> String {
+        switch event {
+        case let .screenView(screen, _):
+            screen.rawValue
+        case let .userAction(action):
+            action.name
+        case let .appError(kind, _):
+            kind.rawValue
+        }
+    }
+
     @Test("безопасная работа при пустом провайдере (nil)")
     @MainActor
     func log_doesNotThrowWithEmptyProviders() {
@@ -28,19 +41,6 @@ struct AnalyticsServiceTests {
         service.log(event)
 
         #expect(spy.loggedEvents.count == 1)
-        #expect(spy.loggedEvents.first?.actionName == "parks_map")
-    }
-}
-
-private extension AnalyticsEvent {
-    var actionName: String {
-        switch self {
-        case let .screenView(screen, _):
-            screen.rawValue
-        case let .userAction(action):
-            action.name
-        case let .appError(kind, _):
-            kind.rawValue
-        }
+        #expect(spy.loggedEvents.first.map { actionName(of: $0) } == "parks_map")
     }
 }

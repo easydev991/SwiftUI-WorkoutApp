@@ -9,7 +9,7 @@ public struct DialogRowView: View {
 
     public var body: some View {
         HStack(spacing: 12) {
-            leadingImage
+            leadingImageView
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 12) {
                     authorNameView
@@ -50,7 +50,7 @@ public extension DialogRowView {
 }
 
 private extension DialogRowView {
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(url: model.avatarURL, mode: .userListItem)
             .borderedCircleClipShape()
     }

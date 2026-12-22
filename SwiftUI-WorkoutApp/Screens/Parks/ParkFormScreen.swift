@@ -73,12 +73,12 @@ private extension ParkFormScreen {
         ScrollView {
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    addressSection
-                    typePicker
-                    sizePicker
+                    addressSectionView
+                    typePickerView
+                    sizePickerView
                 }
-                pickedImagesGrid
-                saveButton
+                pickedImagesGridView
+                saveButtonView
             }
             .padding([.horizontal, .bottom])
         }
@@ -104,7 +104,7 @@ private extension ParkFormScreen {
         .toolbar {
             if showTopLeadingButton {
                 ToolbarItem(placement: .topBarLeading) {
-                    backButton
+                    backButtonView
                 }
             }
         }
@@ -115,7 +115,7 @@ private extension ParkFormScreen {
         .trackScreen(.parkForm)
     }
 
-    var backButton: some View {
+    var backButtonView: some View {
         Group {
             switch mode {
             case .createNew:
@@ -131,7 +131,7 @@ private extension ParkFormScreen {
         .disabled(isLoading)
     }
 
-    var addressSection: some View {
+    var addressSectionView: some View {
         SectionView(header: "Адрес", mode: .regular) {
             SWTextField(
                 placeholder: "Адрес площадки",
@@ -144,7 +144,7 @@ private extension ParkFormScreen {
         .padding(.top, 22)
     }
 
-    var typePicker: some View {
+    var typePickerView: some View {
         Menu {
             Picker("", selection: $parkForm.typeId) {
                 ForEach(ParkGrade.allCases.map(\.rawValue), id: \.self) {
@@ -159,7 +159,7 @@ private extension ParkFormScreen {
         }
     }
 
-    var sizePicker: some View {
+    var sizePickerView: some View {
         Menu {
             Picker("", selection: $parkForm.sizeId) {
                 ForEach(ParkSize.allCases.map(\.rawValue), id: \.self) {
@@ -174,7 +174,7 @@ private extension ParkFormScreen {
         }
     }
 
-    var pickedImagesGrid: some View {
+    var pickedImagesGridView: some View {
         PickedImagesGrid(
             images: $newImages,
             selectionLimit: parkForm.imagesLimit
@@ -186,7 +186,7 @@ private extension ParkFormScreen {
         }
     }
 
-    var saveButton: some View {
+    var saveButtonView: some View {
         Button("Сохранить") {
             analytics.log(.userAction(action: .savePark))
             guard !SWAlert.shared.presentNoConnection(isNetworkConnected) else { return }

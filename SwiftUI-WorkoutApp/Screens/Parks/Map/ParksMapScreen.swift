@@ -26,9 +26,9 @@ struct ParksMapScreen: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
-                segmentedControl
-                searchCityButton
-                parksContent
+                segmentedControlView
+                searchCityButtonView
+                parksContentView
                     .overlay { noParksFoundView }
             }
             .loadingOverlay(
@@ -71,14 +71,14 @@ struct ParksMapScreen: View {
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Group {
-                        filterButton
-                        refreshButton
+                        filterButtonView
+                        refreshButtonView
                     }
                     .tint(.accent)
                     .disabled(isLoading)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    rightBarButton
+                    rightBarButtonView
                 }
             }
             .navigationTitle("Площадки (\(parksCache.count))")
@@ -109,6 +109,32 @@ private extension ParksMapScreen {
     }
 }
 
+extension ParksMapScreen {
+    enum NewParkState: Equatable {
+        /// Ожидание
+        case idle(NewParkMapModel)
+        /// Определяем локацию пользователя
+        case locating(NewParkMapModel)
+        /// Готовы к созданию площадки
+        case ready(NewParkMapModel)
+
+        var model: NewParkMapModel {
+            switch self {
+            case let .idle(model), let .locating(model), let .ready(model):
+                model
+            }
+        }
+
+        /// Обрабатывается ли сейчас создание новой площадки
+        var isProcessingNewPark: Bool {
+            switch self {
+            case .idle: false
+            case .locating, .ready: true
+            }
+        }
+    }
+}
+
 private extension ParksMapScreen {
     /// Вариант отображения площадок на экране
     enum Presentation: String, CaseIterable, Equatable {
@@ -116,17 +142,17 @@ private extension ParksMapScreen {
         case list = "Список"
     }
 
-    var filterButton: some View {
+    var filterButtonView: some View {
         Button {
             analytics.log(.userAction(action: .openParksFilter))
             sheetItem = .filters
         } label: {
-            Icons.Regular.filter.view
+            Icons.Regular.filter.imageView
                 .symbolVariant(defaults.parksFilter.isEdited ? .fill : .none)
         }
     }
 
-    var refreshButton: some View {
+    var refreshButtonView: some View {
         Button {
             analytics.log(.userAction(action: .refreshParks))
             Task {
@@ -136,12 +162,12 @@ private extension ParksMapScreen {
                 isLoading = false
             }
         } label: {
-            Icons.Regular.refresh.view
+            Icons.Regular.refresh.imageView
         }
         .disabled(parksManager.isLoading || isLoading)
     }
 
-    var segmentedControl: some View {
+    var segmentedControlView: some View {
         Picker("Способ отображения", selection: $presentation) {
             ForEach(Presentation.allCases, id: \.self) {
                 Text(.init($0.rawValue))
@@ -153,7 +179,7 @@ private extension ParksMapScreen {
     }
 
     @ViewBuilder
-    var searchCityButton: some View {
+    var searchCityButtonView: some View {
         if let cachedCities {
             SWTextFieldSearchButton(
                 .init(viewModel.cityFilterButtonTitle),
@@ -172,7 +198,7 @@ private extension ParksMapScreen {
     }
 
     @ViewBuilder
-    var parksContent: some View {
+    var parksContentView: some View {
         switch presentation {
         case .list:
             List(parksCache.parks) { park in
@@ -315,13 +341,13 @@ private extension ParksMapScreen {
     }
 
     @ViewBuilder
-    var rightBarButton: some View {
+    var rightBarButtonView: some View {
         if defaults.isAuthorized {
             Button {
                 analytics.log(.userAction(action: .createPark))
                 viewModel.requestLocationForNewPark()
             } label: {
-                Icons.Regular.plus.view
+                Icons.Regular.plus.imageView
                     .symbolVariant(.circle)
             }
             .disabled(!viewModel.canCreateNewPark || isLoading)
@@ -373,7 +399,8 @@ private extension ParksMapScreen {
     }
 
     func sendFeedback(mode: ItemListScreen.Mode) {
-        mode.sendFeedback(source: .parksMap, analytics: analytics)
+        analytics.log(.userAction(action: .sendFeedback(source: .parksMap)))
+        mode.sendFeedback()
     }
 
     // MARK: - Обновление кэша

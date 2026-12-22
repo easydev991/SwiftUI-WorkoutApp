@@ -21,12 +21,12 @@ struct ParkRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            leadingImage
+            leadingImageView
             VStack(alignment: .leading, spacing: 6) {
-                parkTitle
+                parkTitleView
                     .padding(.bottom, 2)
-                addressIfNeeded
-                participantsInfo
+                addressView
+                participantsInfoView
             }
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -35,11 +35,11 @@ struct ParkRowView: View {
 }
 
 private extension ParkRowView {
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(url: imageURL, mode: .parkListItem)
     }
 
-    var parkTitle: some View {
+    var parkTitleView: some View {
         Text(title)
             .foregroundStyle(Color.swMainText)
             .font(.headline)
@@ -48,7 +48,7 @@ private extension ParkRowView {
     }
 
     @ViewBuilder
-    var addressIfNeeded: some View {
+    var addressView: some View {
         if let address {
             HStack(spacing: 6) {
                 SystemImageWithFrame(Icons.Regular.location.rawValue)
@@ -57,7 +57,7 @@ private extension ParkRowView {
         }
     }
 
-    var participantsInfo: some View {
+    var participantsInfoView: some View {
         HStack(spacing: 6) {
             SystemImageWithFrame(Icons.Regular.person.rawValue)
             makeSubtitleView(with: usersTrainHereText)

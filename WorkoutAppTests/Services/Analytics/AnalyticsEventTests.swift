@@ -82,7 +82,7 @@ struct AnalyticsEventTests {
         #expect(AnalyticsEvent.AppScreen.editProfile.rawValue == "edit_profile")
         #expect(AnalyticsEvent.AppScreen.changePassword.rawValue == "change_password")
         #expect(AnalyticsEvent.AppScreen.searchUsers.rawValue == "search_users")
-        #expect(AnalyticsEvent.AppScreen.blackList.rawValue == "black_list")
+        #expect(AnalyticsEvent.AppScreen.blockList.rawValue == "black_list")
         #expect(AnalyticsEvent.AppScreen.journalsList.rawValue == "journals_list")
         #expect(AnalyticsEvent.AppScreen.journalEntries.rawValue == "journal_entries")
         #expect(AnalyticsEvent.AppScreen.journalSettings.rawValue == "journal_settings")

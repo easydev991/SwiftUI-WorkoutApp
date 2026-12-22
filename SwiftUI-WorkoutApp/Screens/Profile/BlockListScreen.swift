@@ -5,7 +5,7 @@ import SWNetworkClient
 import SWUtils
 
 /// Экран для списка заблокированных пользователей
-struct BlackListScreen: View {
+struct BlockListScreen: View {
     @Environment(\.analyticsService) private var analytics
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isNetworkConnected) private var isNetworkConnected
@@ -20,17 +20,17 @@ struct BlackListScreen: View {
                 .padding([.horizontal, .top])
                 .frame(maxWidth: .infinity)
                 .confirmationDialog(
-                    .init(BlacklistOption.remove.dialogTitle),
+                    .init(BlocklistOption.remove.dialogTitle),
                     isPresented: $userToDelete.mappedToBool(),
                     titleVisibility: .visible
                 ) {
                     Button(
-                        BlacklistOption.remove.title,
+                        BlocklistOption.remove.title,
                         role: .destructive,
                         action: unblock
                     )
                 } message: {
-                    Text(BlacklistOption.remove.dialogMessage)
+                    Text(BlocklistOption.remove.dialogMessage)
                 }
         }
         .onChange(of: currentState) { _ in
@@ -44,11 +44,11 @@ struct BlackListScreen: View {
         .refreshable { await askForUsers(refresh: true) }
         .navigationTitle("Черный список")
         .navigationBarTitleDisplayMode(.inline)
-        .trackScreen(.blackList)
+        .trackScreen(.blockList)
     }
 }
 
-private extension BlackListScreen {
+private extension BlockListScreen {
     enum CurrentState: Equatable {
         case initial
         /// Загрузка с нуля или рефреш
@@ -91,7 +91,7 @@ private extension BlackListScreen {
                     Button {
                         userToDelete = user
                     } label: {
-                        makeLabelFor(user)
+                        makeLabelView(user)
                     }
                     .opacity(userToDelete == user ? 0.5 : 1)
                     .scaleEffect(userToDelete == user ? 0.95 : 1)
@@ -106,7 +106,7 @@ private extension BlackListScreen {
         }
     }
 
-    func makeLabelFor(_ user: UserResponse) -> some View {
+    func makeLabelView(_ user: UserResponse) -> some View {
         UserRowView(
             mode: .regular(
                 .init(
@@ -140,8 +140,8 @@ private extension BlackListScreen {
             #else
             let client: FriendsClient = SWClient(with: defaults.authHelper)
             #endif
-            let users = try await client.getBlacklist()
-            try? defaults.saveBlacklist(users)
+            let users = try await client.getBlocklist()
+            try? defaults.saveBlocklist(users)
             currentState = .ready(users)
         } catch {
             currentState = .error(.common(message: error.localizedDescription))
@@ -162,10 +162,10 @@ private extension BlackListScreen {
                 #else
                 let client: FriendsClient = SWClient(with: defaults.authHelper)
                 #endif
-                try await client.blacklistAction(
+                try await client.blocklistAction(
                     user: user, option: .remove
                 )
-                defaults.updateBlacklist(option: .remove, user: user)
+                defaults.updateBlocklist(option: .remove, user: user)
                 defaults.setUserNeedUpdate(true)
                 let updatedList = blockedUsers.filter { $0.id != user.id }
                 currentState = .ready(updatedList)
@@ -181,7 +181,7 @@ private extension BlackListScreen {
 #if DEBUG
 #Preview {
     NavigationStack {
-        BlackListScreen()
+        BlockListScreen()
             .environmentObject(DefaultsService(authHelper: MockAuthHelper()))
             .networkStatus(true)
     }

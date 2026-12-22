@@ -10,9 +10,9 @@ struct ThemeIconScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                themePicker
+                themePickerView
                 SectionView(header: "Иконка приложения", mode: .regular) {
-                    iconsGrid
+                    iconsGridView
                         .padding(.top, 12)
                         .buttonStyle(.plain)
                 }
@@ -24,8 +24,45 @@ struct ThemeIconScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .trackScreen(.themeIcon)
     }
+}
 
-    private var themePicker: some View {
+extension ThemeIconScreen {
+    enum IconVariant: String, CaseIterable {
+        case primary = "AppIcon"
+        case one = "AppIcon1"
+        case two = "AppIcon2"
+        case three = "AppIcon3"
+        case four = "AppIcon4"
+        case five = "AppIcon5"
+        case six = "AppIcon6"
+        case seven = "AppIcon7"
+        case eight = "AppIcon8"
+        case nine = "AppIcon9"
+        case ten = "AppIcon10"
+
+        /// Название альтернативной иконки, для дефолтной иконки всегда `nil`
+        var alternateName: String? {
+            switch self {
+            case .primary: nil
+            default: rawValue
+            }
+        }
+
+        /// Уменьшенная картинка (обычный ассет) для отображения в списке
+        var listImage: Image {
+            let firstPart = rawValue
+            let fullName = "\(firstPart)Small"
+            return Image(fullName)
+        }
+
+        init(name: String?) {
+            self = IconVariant(rawValue: name ?? "") ?? .primary
+        }
+    }
+}
+
+private extension ThemeIconScreen {
+    var themePickerView: some View {
         Menu {
             Picker(
                 "",
@@ -53,7 +90,7 @@ struct ThemeIconScreen: View {
         }
     }
 
-    private var iconsGrid: some View {
+    var iconsGridView: some View {
         LazyVGrid(
             columns: [
                 GridItem(
@@ -76,7 +113,7 @@ struct ThemeIconScreen: View {
         .accessibilityIdentifier("appIconsGrid")
     }
 
-    private func makeView(for icon: IconVariant) -> some View {
+    func makeView(for icon: IconVariant) -> some View {
         icon
             .listImage
             .resizable()

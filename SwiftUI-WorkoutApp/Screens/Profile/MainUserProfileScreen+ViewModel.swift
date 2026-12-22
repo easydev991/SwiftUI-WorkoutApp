@@ -81,7 +81,7 @@ extension MainUserProfileScreen {
                 let result = try await client.getSocialUpdates(userId: userId)
                 try defaults.saveFriendsIds(result.friends.map(\.id))
                 try defaults.saveFriendRequests(result.friendRequests)
-                try defaults.saveBlacklist(result.blacklist)
+                try defaults.saveBlocklist(result.blacklist)
                 try defaults.saveUserInfo(result.user)
                 currentState = .ready
                 logger.info("Профиль загружен успешно")

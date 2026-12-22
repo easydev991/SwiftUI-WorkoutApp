@@ -41,7 +41,7 @@ public struct ProfileView: View {
                     .font(.title2.bold())
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
-                        Icons.Regular.person.view
+                        Icons.Regular.person.imageView
                             .symbolVariant(.circle)
                         Text(isLoading ? "Загрузка..." : genderWithAge)
                     }
@@ -60,7 +60,7 @@ private extension ProfileView {
         let text = isLoading ? "Загрузка..." : countryAndCity
         if !text.isEmpty {
             HStack(spacing: 8) {
-                Icons.Regular.location.view
+                Icons.Regular.location.imageView
                     .symbolVariant(.circle)
                 Text(text)
                     .lineLimit(2)

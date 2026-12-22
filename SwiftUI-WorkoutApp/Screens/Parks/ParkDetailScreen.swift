@@ -27,9 +27,9 @@ struct ParkDetailScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                headerAndMapSection
+                headerAndMapSectionView
                 if defaults.isAuthorized {
-                    participantsAndEventSection
+                    participantsAndEventSectionView
                 }
                 if park.hasPhotos {
                     PhotoSectionView(
@@ -39,8 +39,8 @@ struct ParkDetailScreen: View {
                         deleteClbk: { deletePhoto(id: $0) }
                     )
                 }
-                authorSection
-                commentsSection
+                authorSectionView
+                commentsSectionView
             }
             .padding(.top, 8)
             .padding([.horizontal, .bottom])
@@ -49,7 +49,7 @@ struct ParkDetailScreen: View {
         .background(Color.swBackground)
         .task { await askForInfo() }
         .refreshable { await askForInfo(refresh: true) }
-        .sheet(item: $sheetItem, content: makeSheetContent)
+        .sheet(item: $sheetItem, content: makeSheetContentView)
         .onChange(of: defaults.isAuthorized) { isAuth in
             if !isAuth {
                 dismiss()
@@ -63,11 +63,11 @@ struct ParkDetailScreen: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Group {
                     if isParkAuthor {
-                        toolbarMenuButton
+                        toolbarMenuButtonView
                     } else {
-                        feedbackButton
+                        feedbackButtonView
                     }
-                    shareButton
+                    shareButtonView
                 }
                 .tint(.accent)
             }
@@ -104,14 +104,14 @@ private extension ParkDetailScreen {
 }
 
 private extension ParkDetailScreen {
-    var toolbarMenuButton: some View {
+    var toolbarMenuButtonView: some View {
         Menu {
             Group {
-                editParkButton
-                deleteButton
+                editParkButtonView
+                deleteButtonView
             }
         } label: {
-            Icons.Regular.ellipsis.view
+            Icons.Regular.ellipsis.imageView
                 .symbolVariant(.circle)
         }
         .confirmationDialog(
@@ -145,7 +145,7 @@ private extension ParkDetailScreen {
         .opacity(isLoading ? 0 : 1)
     }
 
-    var headerAndMapSection: some View {
+    var headerAndMapSectionView: some View {
         VStack(spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
                 Text(park.shortTitle)
@@ -176,7 +176,7 @@ private extension ParkDetailScreen {
         .insideCardBackground()
     }
 
-    var participantsAndEventSection: some View {
+    var participantsAndEventSectionView: some View {
         Group {
             if park.hasParticipants {
                 NavigationLink(value: NavigationDestination.parkParticipants(park.participants)) {
@@ -219,7 +219,7 @@ private extension ParkDetailScreen {
     }
 
     @ViewBuilder
-    func makeSheetContent(for item: SheetItem) -> some View {
+    func makeSheetContentView(for item: SheetItem) -> some View {
         switch item {
         case let .editComment(parkId, commentId, commentBody):
             TextEntryScreen(
@@ -278,7 +278,7 @@ private extension ParkDetailScreen {
     }
 
     @ViewBuilder
-    var authorSection: some View {
+    var authorSectionView: some View {
         if let user = park.author {
             SectionView(headerWithPadding: "Добавил", mode: .regular) {
                 NavigationLink(value: NavigationDestination.parkAuthor(user)) {
@@ -297,7 +297,7 @@ private extension ParkDetailScreen {
         }
     }
 
-    var commentsSection: some View {
+    var commentsSectionView: some View {
         CommentsView(
             mainUserId: defaults.mainUserInfo?.id,
             items: park.comments,
@@ -310,9 +310,9 @@ private extension ParkDetailScreen {
         )
     }
 
-    var feedbackButton: some View {
+    var feedbackButtonView: some View {
         Button(action: { dialogs.showFeedback.toggle() }, label: {
-            Icons.Regular.exclamationArrowCircle.view
+            Icons.Regular.exclamationArrowCircle.imageView
         })
         .accessibilityLabel(Text("Сообщить об ошибке"))
         .confirmationDialog(
@@ -332,7 +332,7 @@ private extension ParkDetailScreen {
     }
 
     @ViewBuilder
-    var shareButton: some View {
+    var shareButtonView: some View {
         if let url = park.shareLinkURL {
             ShareLink(
                 item: url,
@@ -342,13 +342,13 @@ private extension ParkDetailScreen {
         }
     }
 
-    var deleteButton: some View {
+    var deleteButtonView: some View {
         Button(role: .destructive, action: { dialogs.showDelete = true }, label: {
             Label("Удалить", systemImage: Icons.Regular.trash.rawValue)
         })
     }
 
-    var editParkButton: some View {
+    var editParkButtonView: some View {
         NavigationLink(value: NavigationDestination.editPark(park)) {
             Label("Изменить", systemImage: Icons.Regular.pencil.rawValue)
         }

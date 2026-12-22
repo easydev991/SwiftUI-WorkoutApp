@@ -12,11 +12,11 @@ struct EmptyContentView: View {
     var body: some View {
         VStack(spacing: 16) {
             if isNetworkConnected {
-                titleText(mode.message)
+                makeTitleView(mode.message)
                 if userFlags.isAuthorized {
                     Button(actionButtonTitle, action: action)
                         .buttonStyle(SWButtonStyle(mode: .filled, size: .large))
-                    hintTextIfAvailable
+                    hintTextView
                 }
             } else {
                 NoConnectionView()
@@ -28,7 +28,7 @@ struct EmptyContentView: View {
 }
 
 private extension EmptyContentView {
-    func titleText(_ text: LocalizedStringKey) -> some View {
+    func makeTitleView(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .foregroundStyle(Color.swMainText)
             .multilineTextAlignment(.center)
@@ -36,7 +36,7 @@ private extension EmptyContentView {
     }
 
     @ViewBuilder
-    var hintTextIfAvailable: some View {
+    var hintTextView: some View {
         if isHintAvailable {
             Text(Strings.Alert.eventCreationRule)
                 .foregroundStyle(Color.swMainText)

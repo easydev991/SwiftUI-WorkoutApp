@@ -6,7 +6,7 @@ enum ProfileViews {}
 
 @MainActor
 extension ProfileViews {
-    static func makeUserInfo(for user: UserResponse) -> some View {
+    static func makeUserInfoView(for user: UserResponse) -> some View {
         ProfileView(
             imageURL: user.avatarURL,
             login: user.userName ?? "",
@@ -17,7 +17,7 @@ extension ProfileViews {
     }
 
     @ViewBuilder
-    static func makeFriends(
+    static func makeFriendsView(
         for user: UserResponse,
         isMainUser: Bool = false,
         friendRequestsCount: Int = 0
@@ -46,7 +46,7 @@ extension ProfileViews {
     }
 
     @ViewBuilder
-    static func makeUsedParks(for user: UserResponse) -> some View {
+    static func makeUsedParksView(for user: UserResponse) -> some View {
         if user.hasUsedParks {
             NavigationLink {
                 ParksListScreen(mode: .usedBy(userId: user.id))
@@ -61,7 +61,7 @@ extension ProfileViews {
     }
 
     @ViewBuilder
-    static func makeAddedParks(for user: UserResponse) -> some View {
+    static func makeAddedParksView(for user: UserResponse) -> some View {
         if user.hasAddedParks, let parks = user.addedParks {
             NavigationLink {
                 ParksAddedByUserScreen(parks: parks)
@@ -80,7 +80,7 @@ extension ProfileViews {
     ///   - isMainUser: `true` - основной пользователь, `false` - любой другой
     /// - Returns: `NavigationLink` для перехода в дневники
     @ViewBuilder
-    static func makeJournals(
+    static func makeJournalsView(
         for user: UserResponse,
         isMainUser: Bool = false
     ) -> some View {

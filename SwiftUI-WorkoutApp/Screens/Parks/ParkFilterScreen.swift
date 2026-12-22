@@ -25,7 +25,7 @@ struct ParkFilterScreen: View {
                     SectionView(header: "Размер", mode: .card()) {
                         VStack(spacing: 0) {
                             ForEach(Array(zip(allSizes.indices, allSizes)), id: \.0) { index, parkSize in
-                                buttonFor(parkSize)
+                                makeButtonView(parkSize)
                                     .withDivider(if: index != allSizes.endIndex - 1)
                             }
                         }
@@ -36,14 +36,14 @@ struct ParkFilterScreen: View {
                     ) {
                         VStack(spacing: 0) {
                             ForEach(Array(zip(allGrades.indices, allGrades)), id: \.0) { index, parkGrade in
-                                buttonFor(parkGrade)
+                                makeButtonView(parkGrade)
                                     .withDivider(if: index != allGrades.endIndex - 1)
                             }
                         }
                     }
                     VStack(spacing: 12) {
-                        resetButton
-                        applyButton
+                        resetButtonView
+                        applyButtonView
                     }
                 }
                 .padding([.top, .horizontal])
@@ -54,7 +54,7 @@ struct ParkFilterScreen: View {
 }
 
 private extension ParkFilterScreen {
-    func buttonFor(_ size: ParkSize) -> some View {
+    func makeButtonView(_ size: ParkSize) -> some View {
         Button {
             if localFilter.size.contains(size) {
                 guard localFilter.size.count > 1 else { return }
@@ -71,7 +71,7 @@ private extension ParkFilterScreen {
         }
     }
 
-    func buttonFor(_ grade: ParkGrade) -> some View {
+    func makeButtonView(_ grade: ParkGrade) -> some View {
         Button {
             if localFilter.grade.contains(grade) {
                 guard localFilter.grade.count > 1 else { return }
@@ -88,7 +88,7 @@ private extension ParkFilterScreen {
         }
     }
 
-    var resetButton: some View {
+    var resetButtonView: some View {
         Button("Сбросить") {
             localFilter = .init()
         }
@@ -97,7 +97,7 @@ private extension ParkFilterScreen {
         .animation(.default, value: localFilter.isEdited)
     }
 
-    var applyButton: some View {
+    var applyButtonView: some View {
         let canApply = localFilter != filter
         return Button("Применить") {
             filter = localFilter

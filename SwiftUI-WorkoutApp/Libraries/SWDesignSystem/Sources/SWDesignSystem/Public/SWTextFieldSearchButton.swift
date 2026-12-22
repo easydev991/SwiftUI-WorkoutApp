@@ -23,7 +23,7 @@ public struct SWTextFieldSearchButton: View {
         HStack(spacing: 8) {
             Button(action: mainAction) {
                 HStack(spacing: 6) {
-                    Icons.Regular.magnifyingglass.view
+                    Icons.Regular.magnifyingglass.imageView
                     Text(titleKey)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -31,7 +31,7 @@ public struct SWTextFieldSearchButton: View {
             }
             if showClearButton {
                 Button(action: clearAction) {
-                    Icons.Regular.xmark.view
+                    Icons.Regular.xmark.imageView
                         .symbolVariant(.circle.fill)
                 }
             }

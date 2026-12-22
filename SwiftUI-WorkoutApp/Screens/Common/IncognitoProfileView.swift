@@ -8,9 +8,9 @@ struct IncognitoProfileView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            authInvitation
-            goToLoginButton
-            registrationInfo
+            authInvitationView
+            goToLoginButtonView
+            registrationInfoView
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
@@ -30,14 +30,14 @@ struct IncognitoProfileView: View {
 }
 
 private extension IncognitoProfileView {
-    var authInvitation: some View {
+    var authInvitationView: some View {
         Text(Strings.authInvitationText)
             .multilineTextAlignment(.center)
             .foregroundStyle(Color.swMainText)
             .padding(.bottom, 6)
     }
 
-    var goToLoginButton: some View {
+    var goToLoginButtonView: some View {
         Button("Авторизация") {
             showAuthScreen = true
         }
@@ -45,7 +45,7 @@ private extension IncognitoProfileView {
         .accessibilityIdentifier("authorizeButton")
     }
 
-    var registrationInfo: some View {
+    var registrationInfoView: some View {
         Text(Strings.registrationInfoText)
             .font(.footnote.weight(.medium))
             .multilineTextAlignment(.center)

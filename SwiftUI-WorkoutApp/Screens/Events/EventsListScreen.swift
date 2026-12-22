@@ -32,8 +32,8 @@ struct EventsListScreen: View {
     var body: some View {
         NavigationStack {
             VStack {
-                segmentedControl
-                eventsList
+                segmentedControlView
+                eventsListView
                     .overlay { emptyView }
             }
             .loadingOverlay(if: isLoading)
@@ -52,7 +52,7 @@ struct EventsListScreen: View {
             .refreshable { await askForEvents(refresh: true) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    rightBarButton
+                    rightBarButtonView
                 }
             }
             .sheet(item: $selectedEvent) { event in
@@ -69,7 +69,7 @@ struct EventsListScreen: View {
 }
 
 private extension EventsListScreen {
-    var segmentedControl: some View {
+    var segmentedControlView: some View {
         Picker("Тип мероприятия", selection: $selectedEventType) {
             ForEach(EventType.allCases, id: \.self) {
                 Text($0.description)
@@ -113,7 +113,7 @@ private extension EventsListScreen {
         tabViewModel.selectTab(.map)
     }
 
-    var eventsList: some View {
+    var eventsListView: some View {
         ScrollView {
             LazyVStack(spacing: 12) {
                 ForEach(currentEventList) { event in
@@ -136,7 +136,7 @@ private extension EventsListScreen {
     }
 
     @ViewBuilder
-    var rightBarButton: some View {
+    var rightBarButtonView: some View {
         if defaults.isAuthorized {
             Button {
                 analytics.log(.userAction(action: .createEvent))
@@ -146,7 +146,7 @@ private extension EventsListScreen {
                     showEventCreationRule.toggle()
                 }
             } label: {
-                Icons.Regular.plus.view
+                Icons.Regular.plus.imageView
                     .symbolVariant(.circle)
             }
             .tint(.accent)

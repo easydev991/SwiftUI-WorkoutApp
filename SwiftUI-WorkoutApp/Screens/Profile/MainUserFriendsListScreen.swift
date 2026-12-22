@@ -90,7 +90,7 @@ private extension MainUserFriendsListScreen {
                     friendRequests: friendRequests,
                     action: respondToFriendRequest
                 )
-                makeFriendsSectionIfNeeded(
+                makeFriendsSectionView(
                     friends: friends,
                     hasFriendRequests: !friendRequests.isEmpty
                 )
@@ -103,7 +103,7 @@ private extension MainUserFriendsListScreen {
     }
 
     @ViewBuilder
-    func makeFriendsSectionIfNeeded(
+    func makeFriendsSectionView(
         friends: [UserResponse],
         hasFriendRequests: Bool
     ) -> some View {
@@ -117,7 +117,7 @@ private extension MainUserFriendsListScreen {
                         NavigationLink {
                             UserDetailsScreen(for: user)
                         } label: {
-                            userRowView(with: user)
+                            makeUserRowView(with: user)
                         }
                         .disabled(user.id == defaults.mainUserInfo?.id)
                     }
@@ -126,7 +126,7 @@ private extension MainUserFriendsListScreen {
         }
     }
 
-    func userRowView(with model: UserResponse) -> some View {
+    func makeUserRowView(with model: UserResponse) -> some View {
         UserRowView(
             mode: .regular(
                 .init(

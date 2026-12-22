@@ -31,7 +31,7 @@ public struct CommentRowView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 12) {
-                leadingImage
+                leadingImageView
                 VStack(alignment: .leading, spacing: 6) {
                     userNameView
                     dateTextView
@@ -41,7 +41,7 @@ public struct CommentRowView: View {
                 .contentShape(.rect)
                 .onTapGesture { action(.openProfile) }
                 if isNetworkConnected {
-                    menuButton
+                    menuButtonView
                 }
             }
             bodyTextView
@@ -64,7 +64,7 @@ public extension CommentRowView {
 }
 
 private extension CommentRowView {
-    var leadingImage: some View {
+    var leadingImageView: some View {
         CachedImage(
             url: avatarURL,
             mode: .commentAvatar,
@@ -73,7 +73,7 @@ private extension CommentRowView {
         .borderedCircleClipShape()
     }
 
-    var menuButton: some View {
+    var menuButtonView: some View {
         Menu {
             if isCommentByMainUser {
                 Button(action: { action(.edit) }, label: {

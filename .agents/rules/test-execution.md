@@ -15,7 +15,7 @@ xcrun xcresulttool get test-results summary --path "$(ls -td ~/Library/Developer
 
 ## Без fallback на shell
 
-- **Ошибка вызова MCP** — не повод для fallback: исправь команду и повтори. Прямые shell-команды `xcodebuild`/`xcrun` для сборки и тестов приложения и make-цели `test`/`build` запрещены (`swift test` для локальных пакетов и `xcrun xcresulttool` для чтения результатов — исключения). Если xcode MCP недоступен в списке инструментов сессии — сообщи пользователю.
+- **Ошибка вызова MCP** — не повод для fallback: исправь команду и повтори. Прямые shell-команды `xcodebuild`/`xcrun` для сборки и тестов приложения и make-цели `test`/`build` запрещены (`swift test` для локальных пакетов, `xcrun xcresulttool` для чтения результатов и `make check-ios` — исключения: check-ios собирает shell-`xcodebuild` только как источник лога предупреждений компилятора для `check-var-let-for-petprojects`, тесты и остальная сборка — по-прежнему xcode MCP). Если xcode MCP недоступен в списке инструментов сессии — сообщи пользователю.
 - Долгая «тишина» при первом ране — норма (холодная сборка), не прерывай; живость проверяй `GetBuildLog`.
 
 ## Факты
