@@ -6,7 +6,7 @@ SwiftUI WorkoutApp — iOS street workout app, Swift 6.3, iOS 16+, MVVM architec
 
 ## Build / Format / Test Commands
 
-Builds and tests — via **xcode MCP** (`BuildProject`, `RunSomeTests`/`RunAllTests`) with explicit `workspaceIdentifier` from `XcodeListWorkspaces`. An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run builds or app tests with shell `xcodebuild` (`make testflight`/fastlane and `make check-ios` are the only exceptions: check-ios builds with shell `xcodebuild` solely as the source of the compiler-warning log for `check-var-let-for-petprojects`; tests and all other builds stay on xcode MCP).
+Builds and tests — via **xcode MCP** (`BuildProject`, `RunSomeTests`/`RunAllTests`) with explicit `workspaceIdentifier` from `XcodeListWorkspaces`. An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run builds or app tests with shell `xcodebuild` (`make testflight`/fastlane and `make check-ios` are the only exceptions: check-ios does a clean Release build with shell `xcodebuild` solely as the source of the compiler-warning log for `check-var-let-for-petprojects` and `check-compiler-warnings-for-petprojects`; tests and all other builds stay on xcode MCP).
 
 - Run/report details and local package tests: `.agents/rules/test-execution.md` + `.agents/rules/running-tests.md` — load them, do not restate here.
 

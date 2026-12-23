@@ -307,7 +307,7 @@ test_scripts:
 	@$(MAKE) test_readme_versions
 	@$(MAKE) test_update_oldparks
 
-## check: Запустить только проверки (ничего не правит): check-standards, check-ios (сборка + var→let), тесты скриптов
+## check: Запустить только проверки (ничего не правит): check-standards, check-ios (чистая Release-сборка + var→let и предупреждения компилятора), тесты скриптов
 check: check-standards check-ios test_scripts
 	@printf "$(GREEN)Все проверки прошли$(RESET)\n"
 
@@ -330,15 +330,17 @@ check-standards:
 	@printf "$(YELLOW)Стандарты Swift (check-swift-standards-for-petprojects --repo .)...$(RESET)\n"
 	@check-swift-standards-for-petprojects --repo .
 
-## check-ios: Сборка схемы SwiftUI-WorkoutApp под iOS-симулятор (shell-xcodebuild, лог во временный каталог вне репо) + var→let по логу (my-tools)
+## check-ios: Чистая Release-сборка схемы SwiftUI-WorkoutApp под iOS-симулятор (shell-xcodebuild, лог во временный каталог вне репо) + var→let и предупреждения компилятора по логу (my-tools)
+# Release — паритет с TestFlight; clean — полный лог: инкрементальная сборка
+# печатает диагностики только перекомпилированных файлов.
 check-ios:
-	@if ! command -v check-var-let-for-petprojects >/dev/null 2>&1; then \
-		printf "$(RED)check-var-let-for-petprojects не найден. Установи my-tools (install.sh)$(RESET)\n"; \
+	@if ! command -v check-var-let-for-petprojects >/dev/null 2>&1 || ! command -v check-compiler-warnings-for-petprojects >/dev/null 2>&1; then \
+		printf "$(RED)check-var-let-for-petprojects / check-compiler-warnings-for-petprojects не найдены. Установи my-tools (install.sh)$(RESET)\n"; \
 		exit 1; \
 	fi
-	@printf "$(YELLOW)Сборка SwiftUI-WorkoutApp (xcodebuild, generic/platform=iOS Simulator) — первый прогон может занять несколько минут...$(RESET)\n"; \
+	@printf "$(YELLOW)Чистая Release-сборка SwiftUI-WorkoutApp (xcodebuild, generic/platform=iOS Simulator) — может занять несколько минут...$(RESET)\n"; \
 	log_dir=$$(mktemp -d); log=$$log_dir/check-ios-build.log; \
-	if ! xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp -destination 'generic/platform=iOS Simulator' build >"$$log" 2>&1; then \
+	if ! xcodebuild -project SwiftUI-WorkoutApp.xcodeproj -scheme SwiftUI-WorkoutApp -configuration Release -destination 'generic/platform=iOS Simulator' clean build >"$$log" 2>&1; then \
 		printf "$(RED)Сборка не удалась. Последние строки лога:$(RESET)\n"; \
 		tail -n 40 "$$log"; \
 		rm -f "$$log"; rmdir "$$log_dir"; \
@@ -347,6 +349,11 @@ check-ios:
 	printf "$(GREEN)Сборка в порядке$(RESET)\n"; \
 	printf "$(YELLOW)var→let по логу сборки (check-var-let-for-petprojects)...$(RESET)\n"; \
 	if ! check-var-let-for-petprojects "$$log"; then \
+		rm -f "$$log"; rmdir "$$log_dir"; \
+		exit 1; \
+	fi; \
+	printf "$(YELLOW)Предупреждения компилятора по логу сборки (check-compiler-warnings-for-petprojects)...$(RESET)\n"; \
+	if ! check-compiler-warnings-for-petprojects "$$log"; then \
 		rm -f "$$log"; rmdir "$$log_dir"; \
 		exit 1; \
 	fi; \
