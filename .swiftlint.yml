@@ -67,3 +67,9 @@ custom_rules:
     regex: '^(?:@?\w+[ \t]+)*(?:(?:struct|class|enum|actor)\b|extension[ \t]+(?!View\b))[^\n{]*\{\n(?:(?!^\})[^\n]*\n)*?[ \t]*(?:@?\w+[ \t]+)*func[ \t]+\w+[ \t]*\([ \t\n]*\)[ \t]*(?:async[ \t]+)?(?:throws[ \t]+)?->[ \t]*some[ \t]+View\b'
     message: "AGENTS.md: фрагмент без параметров — var xxxView: some View"
     severity: error
+  nslog_forbidden:
+    name: "NSLog запрещён"
+    regex: '\bNSLog[ \t]*\('
+    message: "NSLog запрещён — логи через os.Logger (import OSLog, Logger)"
+    severity: error
+    excluded: 'SnapshotHelper\.swift'
